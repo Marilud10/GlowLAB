@@ -1,0 +1,227 @@
+/* =====================================================================
+   GlowLab · css/cliente.css
+   Vista Mi cuenta (cliente.html): acceso, registro, perfil, beneficios, devoluciones y buzón.
+   ===================================================================== */
+
+.chip--codigo {
+  letter-spacing: 0.06em;
+}
+
+.codigo-grande {
+  font-family: var(--fuente-titulo);
+  font-size: clamp(2rem, 9vw, 3rem);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-align: center;
+  padding: 18px;
+  border-radius: var(--radio-l);
+  border: 2px dashed var(--ambar);
+  background: var(--crema-suave);
+  word-break: break-all;
+}
+
+.avatares {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(48px, 1fr));
+  gap: 10px;
+}
+
+.avatar--opcion.seleccionado {
+  box-shadow: 0 0 0 3px #fff, 0 0 0 5px var(--espresso);
+}
+
+.perfil__girasol {
+  width: 220px;
+  right: -70px;
+  top: -70px;
+  opacity: 0.3;
+}
+
+.perfil__avatar {
+  position: relative;
+  border: 0;
+  padding: 0;
+  background: none;
+  cursor: pointer;
+  border-radius: 50%;
+}
+
+.perfil__avatar-editar {
+  position: absolute;
+  right: 2px;
+  bottom: 2px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--espresso);
+  color: var(--amarillo);
+  border: 3px solid #fff;
+}
+
+.perfil__nombre {
+  font-size: clamp(1.7rem, 6vw, 2.4rem);
+}
+
+.perfil__chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.perfil__acciones {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.perfil__stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  width: 100%;
+}
+
+.perfil__stats > div {
+  display: grid;
+  gap: 2px;
+  padding: 12px 8px;
+  border-radius: var(--radio-m);
+  background: rgba(255, 255, 255, 0.78);
+}
+
+.perfil__stats strong {
+  font-family: var(--fuente-titulo);
+  font-size: 1.35rem;
+  overflow-wrap: anywhere;
+}
+
+.perfil__stats span {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--moca);
+}
+
+.perfil-editor {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  gap: 16px;
+}
+
+/* =====================================================================
+   Cuenta con contraseña: acceso, beneficios, devoluciones y buzón
+   ===================================================================== */
+
+/* ---------- Pestañas de acceso ---------- */
+.pestanas {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  padding: 4px;
+  margin-bottom: 18px;
+  border-radius: 999px;
+  background: var(--crema-suave);
+  border: 1px solid var(--borde);
+}
+.pestana {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--moca);
+  font: 800 0.88rem var(--fuente-texto);
+  cursor: pointer;
+  transition: background 0.25s, color 0.25s, box-shadow 0.25s;
+}
+.pestana .ico { width: 17px; height: 17px; }
+.pestana.activa {
+  background: linear-gradient(135deg, var(--amarillo), var(--ambar));
+  color: var(--espresso);
+  box-shadow: var(--sombra-girasol);
+}
+.input-clave { position: relative; }
+.input-clave .input { padding-right: 46px; }
+.input-clave .btn-icono { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); }
+.fuerza { height: 5px; margin-top: 6px; border-radius: 99px; background: var(--crema-suave); overflow: hidden; }
+.fuerza span { display: block; height: 100%; width: 0; border-radius: inherit; background: var(--rojo); transition: width 0.35s, background 0.35s; }
+.fuerza span[data-nivel="2"] { background: var(--naranja); }
+.fuerza span[data-nivel="3"] { background: var(--amarillo); }
+.fuerza span[data-nivel="4"] { background: var(--hoja); }
+.beneficios--plano { margin-top: 0; border: 0; padding: 0; background: none; }
+
+/* ---------- Cuenta: alertas, correos, devoluciones y buzón ---------- */
+.interruptor { display: flex; align-items: center; gap: 12px; cursor: pointer; }
+.interruptor input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.interruptor__pista {
+  flex: none;
+  position: relative;
+  width: 48px;
+  height: 28px;
+  border-radius: 99px;
+  background: #E9DCC0;
+  transition: background 0.3s;
+}
+.interruptor__pista::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 3px 8px -2px rgba(59, 35, 20, 0.4);
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.interruptor input:checked + .interruptor__pista { background: linear-gradient(135deg, var(--amarillo), var(--ambar)); }
+.interruptor input:checked + .interruptor__pista::after { transform: translateX(20px); }
+.interruptor input:focus-visible + .interruptor__pista { outline: 3px solid var(--amarillo); outline-offset: 2px; }
+.interruptor > span:last-child { display: flex; flex-direction: column; font-size: 0.88rem; }
+.interruptor small { color: var(--moca); font-size: 0.76rem; }
+.correo--alerta_exclusivo .correo__ico { background: #3B2314; color: #FFE08A; }
+.correo__asunto { flex: 1; min-width: 0; font-size: 0.8rem; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.devolucion--aprobada { border-color: var(--borde-fuerte); }
+.devolucion--reembolsada { border-color: #BFD9A8; background: #F7FBF2; }
+.devolucion--rechazada { opacity: 0.85; }
+.devolucion__cabecera { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+.dev-item {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) 84px;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: var(--radio-s);
+  border: 1px solid var(--borde);
+  background: #fff;
+}
+.dev-item--off { opacity: 0.55; }
+.dev-item__nombre { display: flex; flex-direction: column; font-size: 0.86rem; font-weight: 700; }
+.dev-item__nombre small { font-weight: 600; color: var(--moca); font-size: 0.74rem; }
+.dev-item__cant { text-align: center; }
+
+.caja-clave { margin-top: 18px; padding-top: 16px; border-top: 1px dashed var(--borde-fuerte); }
+.buzon__caja {
+  position: relative;
+  display: grid;
+  gap: 16px;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 100% 0%, rgba(255, 200, 55, 0.25), transparent 40%),
+    var(--superficie);
+}
+.buzon__girasol { position: absolute; right: -40px; top: -40px; width: 170px; height: 170px; opacity: 0.22; pointer-events: none; }
+.buzon__intro { max-width: 60ch; position: relative; }
+.estrellas-campo { border: 0; padding: 0; margin: 0; }
+.estrellas-campo legend { font-size: 0.82rem; font-weight: 700; margin-bottom: 6px; }
+.estrellas { display: flex; gap: 4px; }

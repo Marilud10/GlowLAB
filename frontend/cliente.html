@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="description" content="Tu cuenta GlowLab: contraseña, puntos, beneficios, pedidos, devoluciones y buzón de sugerencias." />
+  <meta name="theme-color" content="#FFC837" />
+  <title>Mi cuenta · GlowLab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/cliente.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+  <link rel="stylesheet" href="css/effects.css" />
+</head>
+<body data-page="cliente" data-fondo-base="sol">
+  <!-- Fondo decorativo: luces cálidas, girasoles en línea y motas de luz -->
+  <div class="fondo" aria-hidden="true">
+    <span class="fondo__base"></span>
+    <span class="fondo__imagen"></span>
+    <span class="fondo__velo"></span>
+    <span class="fondo__luz fondo__luz--1"></span>
+    <span class="fondo__luz fondo__luz--2"></span>
+    <span class="fondo__luz fondo__luz--3"></span>
+    <span class="fondo__semillas"></span>
+    <svg class="fondo__girasol fondo__girasol--a" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M100 18c14 16 14 38 0 54-14-16-14-38 0-54z" transform="rotate(0 100 100)"/><path d="M100 18c14 16 14 38 0 54-14-16-14-38 0-54z" transform="rotate(24 100 100)"/><path d="M100 18c14 16 14 38 0 54-14-16-14-38 0-54z" transform="rotate(48 100 100)"/><path d="M100 18c14 16 14 38 0 54-14-16-14-38 0-54z" transform="rotate(72 100 100)"/><path d="M100 18c14 16 14 38 0 54-14-16-14-38 0-54z" transform="rotate(96 100 100)"/><path d="M100 18c14 16 14 38 0 54-14-16-14-38 0-54z" transform="rotate(120 100 100)"/><path d="M100 18c14 16 14 38 0 54-14-16-14-38 0-54z" transform="rotate(144 100 100)"/><path d="M100 18c14 16 14 38 0 54-14-16-14-38 0-54z" transform="rotate(168 100 100)"/><path d="M100 18c14 16 14 38 0 54-14-16-14-38 0-54z" transform="rotate(192 100 100)"/><path d="M100 18c14 16 14 38 0 54-14-16-14-38 0-54z" transform="rotate(216 100 100)"/><path d="M100 18c14 16 14 38 0 54-14-16-14-38 0-54z" transform="rotate(240 100 100)"/><path d="M100 18c14 16 14 38 0 54-14-16-14-38 0-54z" transform="rotate(264 100 100)"/><path d="M100 18c14 16 14 38 0 54-14-16-14-38 0-54z" transform="rotate(288 100 100)"/><path d="M100 18c14 16 14 38 0 54-14-16-14-38 0-54z" transform="rotate(312 100 100)"/><path d="M100 18c14 16 14 38 0 54-14-16-14-38 0-54z" transform="rotate(336 100 100)"/><circle cx="100" cy="100" r="10"/><circle cx="100" cy="100" r="18"/><circle cx="100" cy="100" r="26"/></svg>
+    <svg class="fondo__girasol fondo__girasol--b" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M100 18c14 16 14 38 0 54-14-16-14-38 0-54z" transform="rotate(0 100 100)"/><path d="M100 18c14 16 14 38 0 54-14-16-14-38 0-54z" transform="rotate(24 100 100)"/><path d="M100 18c14 16 14 38 0 54-14-16-14-38 0-54z" transform="rotate(48 100 100)"/><path d="M100 18c14 16 14 38 0 54-14-16-14-38 0-54z" transform="rotate(72 100 100)"/><path d="M100 18c14 16 14 38 0 54-14-16-14-38 0-54z" transform="rotate(96 100 100)"/><path d="M100 18c14 16 14 38 0 54-14-16-14-38 0-54z" transform="rotate(120 100 100)"/><path d="M100 18c14 16 14 38 0 54-14-16-14-38 0-54z" transform="rotate(144 100 100)"/><path d="M100 18c14 16 14 38 0 54-14-16-14-38 0-54z" transform="rotate(168 100 100)"/><path d="M100 18c14 16 14 38 0 54-14-16-14-38 0-54z" transform="rotate(192 100 100)"/><path d="M100 18c14 16 14 38 0 54-14-16-14-38 0-54z" transform="rotate(216 100 100)"/><path d="M100 18c14 16 14 38 0 54-14-16-14-38 0-54z" transform="rotate(240 100 100)"/><path d="M100 18c14 16 14 38 0 54-14-16-14-38 0-54z" transform="rotate(264 100 100)"/><path d="M100 18c14 16 14 38 0 54-14-16-14-38 0-54z" transform="rotate(288 100 100)"/><path d="M100 18c14 16 14 38 0 54-14-16-14-38 0-54z" transform="rotate(312 100 100)"/><path d="M100 18c14 16 14 38 0 54-14-16-14-38 0-54z" transform="rotate(336 100 100)"/><circle cx="100" cy="100" r="10"/><circle cx="100" cy="100" r="18"/><circle cx="100" cy="100" r="26"/></svg>
+    <svg class="fondo__girasol fondo__girasol--c" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M100 18c14 16 14 38 0 54-14-16-14-38 0-54z" transform="rotate(0 100 100)"/><path d="M100 18c14 16 14 38 0 54-14-16-14-38 0-54z" transform="rotate(24 100 100)"/><path d="M100 18c14 16 14 38 0 54-14-16-14-38 0-54z" transform="rotate(48 100 100)"/><path d="M100 18c14 16 14 38 0 54-14-16-14-38 0-54z" transform="rotate(72 100 100)"/><path d="M100 18c14 16 14 38 0 54-14-16-14-38 0-54z" transform="rotate(96 100 100)"/><path d="M100 18c14 16 14 38 0 54-14-16-14-38 0-54z" transform="rotate(120 100 100)"/><path d="M100 18c14 16 14 38 0 54-14-16-14-38 0-54z" transform="rotate(144 100 100)"/><path d="M100 18c14 16 14 38 0 54-14-16-14-38 0-54z" transform="rotate(168 100 100)"/><path d="M100 18c14 16 14 38 0 54-14-16-14-38 0-54z" transform="rotate(192 100 100)"/><path d="M100 18c14 16 14 38 0 54-14-16-14-38 0-54z" transform="rotate(216 100 100)"/><path d="M100 18c14 16 14 38 0 54-14-16-14-38 0-54z" transform="rotate(240 100 100)"/><path d="M100 18c14 16 14 38 0 54-14-16-14-38 0-54z" transform="rotate(264 100 100)"/><path d="M100 18c14 16 14 38 0 54-14-16-14-38 0-54z" transform="rotate(288 100 100)"/><path d="M100 18c14 16 14 38 0 54-14-16-14-38 0-54z" transform="rotate(312 100 100)"/><path d="M100 18c14 16 14 38 0 54-14-16-14-38 0-54z" transform="rotate(336 100 100)"/><circle cx="100" cy="100" r="10"/><circle cx="100" cy="100" r="18"/><circle cx="100" cy="100" r="26"/></svg>
+    <span class="fondo__mota fondo__mota--1"></span>
+    <span class="fondo__mota fondo__mota--2"></span>
+    <span class="fondo__mota fondo__mota--3"></span>
+    <span class="fondo__mota fondo__mota--4"></span>
+    <span class="fondo__mota fondo__mota--5"></span>
+    <span class="fondo__mota fondo__mota--6"></span>
+    <span class="fondo__mota fondo__mota--7"></span>
+    <span class="fondo__mota fondo__mota--8"></span>
+    <span class="fondo__mota fondo__mota--9"></span>
+    <span class="fondo__mota fondo__mota--10"></span>
+    <span class="fondo__mota fondo__mota--11"></span>
+    <span class="fondo__mota fondo__mota--12"></span>
+    <span class="fondo__mota fondo__mota--13"></span>
+    <span class="fondo__mota fondo__mota--14"></span>
+  </div>
+  <header class="topbar">
+    <div class="topbar__contenido">
+      <a class="marca" href="index.html" aria-label="GlowLab inicio">
+        <svg class="marca__logo" viewBox="0 0 64 64" aria-hidden="true"><defs><radialGradient id="gap6" gradientUnits="userSpaceOnUse" cx="32" cy="32" r="30"><stop offset=".3" stop-color="#9C4A06"/><stop offset=".65" stop-color="#D97706"/><stop offset="1" stop-color="#F29F16"/></radialGradient><radialGradient id="gfp6" gradientUnits="userSpaceOnUse" cx="32" cy="32" r="29"><stop offset=".32" stop-color="#E8870C"/><stop offset=".6" stop-color="#FFC837"/><stop offset=".9" stop-color="#FFDF7E"/><stop offset="1" stop-color="#FFF1C9"/></radialGradient><radialGradient id="gcp6" cx=".42" cy=".38" r=".7"><stop offset="0" stop-color="#7A4B2C"/><stop offset=".55" stop-color="#3B2314"/><stop offset="1" stop-color="#1E1008"/></radialGradient></defs><g class="girasol__petalos"><g class="girasol__capa-atras" fill="url(#gap6)"><path d="M32 23.00C27.40 15.25 28.32 5.50 32 1.50C35.68 5.50 36.60 15.25 32 23.00Z" transform="rotate(11.25 32 32)"/><path d="M32 23.00C27.40 15.25 28.32 5.50 32 1.50C35.68 5.50 36.60 15.25 32 23.00Z" transform="rotate(33.75 32 32)"/><path d="M32 23.00C27.40 15.25 28.32 5.50 32 1.50C35.68 5.50 36.60 15.25 32 23.00Z" transform="rotate(56.25 32 32)"/><path d="M32 23.00C27.40 15.25 28.32 5.50 32 1.50C35.68 5.50 36.60 15.25 32 23.00Z" transform="rotate(78.75 32 32)"/><path d="M32 23.00C27.40 15.25 28.32 5.50 32 1.50C35.68 5.50 36.60 15.25 32 23.00Z" transform="rotate(101.25 32 32)"/><path d="M32 23.00C27.40 15.25 28.32 5.50 32 1.50C35.68 5.50 36.60 15.25 32 23.00Z" transform="rotate(123.75 32 32)"/><path d="M32 23.00C27.40 15.25 28.32 5.50 32 1.50C35.68 5.50 36.60 15.25 32 23.00Z" transform="rotate(146.25 32 32)"/><path d="M32 23.00C27.40 15.25 28.32 5.50 32 1.50C35.68 5.50 36.60 15.25 32 23.00Z" transform="rotate(168.75 32 32)"/><path d="M32 23.00C27.40 15.25 28.32 5.50 32 1.50C35.68 5.50 36.60 15.25 32 23.00Z" transform="rotate(191.25 32 32)"/><path d="M32 23.00C27.40 15.25 28.32 5.50 32 1.50C35.68 5.50 36.60 15.25 32 23.00Z" transform="rotate(213.75 32 32)"/><path d="M32 23.00C27.40 15.25 28.32 5.50 32 1.50C35.68 5.50 36.60 15.25 32 23.00Z" transform="rotate(236.25 32 32)"/><path d="M32 23.00C27.40 15.25 28.32 5.50 32 1.50C35.68 5.50 36.60 15.25 32 23.00Z" transform="rotate(258.75 32 32)"/><path d="M32 23.00C27.40 15.25 28.32 5.50 32 1.50C35.68 5.50 36.60 15.25 32 23.00Z" transform="rotate(281.25 32 32)"/><path d="M32 23.00C27.40 15.25 28.32 5.50 32 1.50C35.68 5.50 36.60 15.25 32 23.00Z" transform="rotate(303.75 32 32)"/><path d="M32 23.00C27.40 15.25 28.32 5.50 32 1.50C35.68 5.50 36.60 15.25 32 23.00Z" transform="rotate(326.25 32 32)"/><path d="M32 23.00C27.40 15.25 28.32 5.50 32 1.50C35.68 5.50 36.60 15.25 32 23.00Z" transform="rotate(348.75 32 32)"/></g><g class="girasol__capa-frente" fill="url(#gfp6)"><path d="M32 23.00C27.10 16.00 28.08 7.00 32 3.00C35.92 7.00 36.90 16.00 32 23.00Z" transform="rotate(0.00 32 32)"/><path d="M32 23.00C27.10 16.00 28.08 7.00 32 3.00C35.92 7.00 36.90 16.00 32 23.00Z" transform="rotate(22.50 32 32)"/><path d="M32 23.00C27.10 16.00 28.08 7.00 32 3.00C35.92 7.00 36.90 16.00 32 23.00Z" transform="rotate(45.00 32 32)"/><path d="M32 23.00C27.10 16.00 28.08 7.00 32 3.00C35.92 7.00 36.90 16.00 32 23.00Z" transform="rotate(67.50 32 32)"/><path d="M32 23.00C27.10 16.00 28.08 7.00 32 3.00C35.92 7.00 36.90 16.00 32 23.00Z" transform="rotate(90.00 32 32)"/><path d="M32 23.00C27.10 16.00 28.08 7.00 32 3.00C35.92 7.00 36.90 16.00 32 23.00Z" transform="rotate(112.50 32 32)"/><path d="M32 23.00C27.10 16.00 28.08 7.00 32 3.00C35.92 7.00 36.90 16.00 32 23.00Z" transform="rotate(135.00 32 32)"/><path d="M32 23.00C27.10 16.00 28.08 7.00 32 3.00C35.92 7.00 36.90 16.00 32 23.00Z" transform="rotate(157.50 32 32)"/><path d="M32 23.00C27.10 16.00 28.08 7.00 32 3.00C35.92 7.00 36.90 16.00 32 23.00Z" transform="rotate(180.00 32 32)"/><path d="M32 23.00C27.10 16.00 28.08 7.00 32 3.00C35.92 7.00 36.90 16.00 32 23.00Z" transform="rotate(202.50 32 32)"/><path d="M32 23.00C27.10 16.00 28.08 7.00 32 3.00C35.92 7.00 36.90 16.00 32 23.00Z" transform="rotate(225.00 32 32)"/><path d="M32 23.00C27.10 16.00 28.08 7.00 32 3.00C35.92 7.00 36.90 16.00 32 23.00Z" transform="rotate(247.50 32 32)"/><path d="M32 23.00C27.10 16.00 28.08 7.00 32 3.00C35.92 7.00 36.90 16.00 32 23.00Z" transform="rotate(270.00 32 32)"/><path d="M32 23.00C27.10 16.00 28.08 7.00 32 3.00C35.92 7.00 36.90 16.00 32 23.00Z" transform="rotate(292.50 32 32)"/><path d="M32 23.00C27.10 16.00 28.08 7.00 32 3.00C35.92 7.00 36.90 16.00 32 23.00Z" transform="rotate(315.00 32 32)"/><path d="M32 23.00C27.10 16.00 28.08 7.00 32 3.00C35.92 7.00 36.90 16.00 32 23.00Z" transform="rotate(337.50 32 32)"/></g><g class="girasol__venas" fill="none" stroke="#C26A06" stroke-width=".45" stroke-linecap="round" opacity=".55"><path d="M32 20L32 6M32 17l-1.6 -6M32 17l1.6 -6" transform="rotate(0.0 32 32)"/><path d="M32 20L32 6M32 17l-1.6 -6M32 17l1.6 -6" transform="rotate(22.5 32 32)"/><path d="M32 20L32 6M32 17l-1.6 -6M32 17l1.6 -6" transform="rotate(45.0 32 32)"/><path d="M32 20L32 6M32 17l-1.6 -6M32 17l1.6 -6" transform="rotate(67.5 32 32)"/><path d="M32 20L32 6M32 17l-1.6 -6M32 17l1.6 -6" transform="rotate(90.0 32 32)"/><path d="M32 20L32 6M32 17l-1.6 -6M32 17l1.6 -6" transform="rotate(112.5 32 32)"/><path d="M32 20L32 6M32 17l-1.6 -6M32 17l1.6 -6" transform="rotate(135.0 32 32)"/><path d="M32 20L32 6M32 17l-1.6 -6M32 17l1.6 -6" transform="rotate(157.5 32 32)"/><path d="M32 20L32 6M32 17l-1.6 -6M32 17l1.6 -6" transform="rotate(180.0 32 32)"/><path d="M32 20L32 6M32 17l-1.6 -6M32 17l1.6 -6" transform="rotate(202.5 32 32)"/><path d="M32 20L32 6M32 17l-1.6 -6M32 17l1.6 -6" transform="rotate(225.0 32 32)"/><path d="M32 20L32 6M32 17l-1.6 -6M32 17l1.6 -6" transform="rotate(247.5 32 32)"/><path d="M32 20L32 6M32 17l-1.6 -6M32 17l1.6 -6" transform="rotate(270.0 32 32)"/><path d="M32 20L32 6M32 17l-1.6 -6M32 17l1.6 -6" transform="rotate(292.5 32 32)"/><path d="M32 20L32 6M32 17l-1.6 -6M32 17l1.6 -6" transform="rotate(315.0 32 32)"/><path d="M32 20L32 6M32 17l-1.6 -6M32 17l1.6 -6" transform="rotate(337.5 32 32)"/></g></g><circle cx="32" cy="32" r="12.6" fill="#B86A10" opacity=".55"/><path class="girasol__floretes" fill="#F7B52C" d="M42.65 32.00a0.95 0.95 0 1 0 1.90 0a0.95 0.95 0 1 0 -1.90 0M42.36 34.58a0.95 0.95 0 1 0 1.90 0a0.95 0.95 0 1 0 -1.90 0M41.50 37.03a0.95 0.95 0 1 0 1.90 0a0.95 0.95 0 1 0 -1.90 0M40.12 39.23a0.95 0.95 0 1 0 1.90 0a0.95 0.95 0 1 0 -1.90 0M38.28 41.07a0.95 0.95 0 1 0 1.90 0a0.95 0.95 0 1 0 -1.90 0M36.08 42.45a0.95 0.95 0 1 0 1.90 0a0.95 0.95 0 1 0 -1.90 0M33.63 43.31a0.95 0.95 0 1 0 1.90 0a0.95 0.95 0 1 0 -1.90 0M31.05 43.60a0.95 0.95 0 1 0 1.90 0a0.95 0.95 0 1 0 -1.90 0M28.47 43.31a0.95 0.95 0 1 0 1.90 0a0.95 0.95 0 1 0 -1.90 0M26.02 42.45a0.95 0.95 0 1 0 1.90 0a0.95 0.95 0 1 0 -1.90 0M23.82 41.07a0.95 0.95 0 1 0 1.90 0a0.95 0.95 0 1 0 -1.90 0M21.98 39.23a0.95 0.95 0 1 0 1.90 0a0.95 0.95 0 1 0 -1.90 0M20.60 37.03a0.95 0.95 0 1 0 1.90 0a0.95 0.95 0 1 0 -1.90 0M19.74 34.58a0.95 0.95 0 1 0 1.90 0a0.95 0.95 0 1 0 -1.90 0M19.45 32.00a0.95 0.95 0 1 0 1.90 0a0.95 0.95 0 1 0 -1.90 0M19.74 29.42a0.95 0.95 0 1 0 1.90 0a0.95 0.95 0 1 0 -1.90 0M20.60 26.97a0.95 0.95 0 1 0 1.90 0a0.95 0.95 0 1 0 -1.90 0M21.98 24.77a0.95 0.95 0 1 0 1.90 0a0.95 0.95 0 1 0 -1.90 0M23.82 22.93a0.95 0.95 0 1 0 1.90 0a0.95 0.95 0 1 0 -1.90 0M26.02 21.55a0.95 0.95 0 1 0 1.90 0a0.95 0.95 0 1 0 -1.90 0M28.47 20.69a0.95 0.95 0 1 0 1.90 0a0.95 0.95 0 1 0 -1.90 0M31.05 20.40a0.95 0.95 0 1 0 1.90 0a0.95 0.95 0 1 0 -1.90 0M33.63 20.69a0.95 0.95 0 1 0 1.90 0a0.95 0.95 0 1 0 -1.90 0M36.08 21.55a0.95 0.95 0 1 0 1.90 0a0.95 0.95 0 1 0 -1.90 0M38.28 22.93a0.95 0.95 0 1 0 1.90 0a0.95 0.95 0 1 0 -1.90 0M40.12 24.77a0.95 0.95 0 1 0 1.90 0a0.95 0.95 0 1 0 -1.90 0M41.50 26.97a0.95 0.95 0 1 0 1.90 0a0.95 0.95 0 1 0 -1.90 0M42.36 29.42a0.95 0.95 0 1 0 1.90 0a0.95 0.95 0 1 0 -1.90 0"/><circle class="girasol__centro" cx="32" cy="32" r="10.8" fill="url(#gcp6)"/><path fill="#1A0D05" d="M30.59 32.86a0.46 0.46 0 1 0 0.93 0a0.46 0.46 0 1 0 -0.93 0M32.85 33.76a0.50 0.50 0 1 0 1.00 0a0.50 0.50 0 1 0 -1.00 0M33.89 30.46a0.52 0.52 0 1 0 1.04 0a0.52 0.52 0 1 0 -1.04 0M29.90 28.99a0.54 0.54 0 1 0 1.08 0a0.54 0.54 0 1 0 -1.08 0M27.90 33.47a0.55 0.55 0 1 0 1.11 0a0.55 0.55 0 1 0 -1.11 0M32.70 36.05a0.57 0.57 0 1 0 1.14 0a0.57 0.57 0 1 0 -1.14 0M35.93 31.01a0.58 0.58 0 1 0 1.16 0a0.58 0.58 0 1 0 -1.16 0M30.77 27.08a0.59 0.59 0 1 0 1.19 0a0.59 0.59 0 1 0 -1.19 0M26.12 32.22a0.60 0.60 0 1 0 1.21 0a0.60 0.60 0 1 0 -1.21 0M31.13 37.57a0.62 0.62 0 1 0 1.23 0a0.62 0.62 0 1 0 -1.23 0M37.19 32.78a0.63 0.63 0 1 0 1.25 0a0.63 0.63 0 1 0 -1.25 0M32.71 26.01a0.63 0.63 0 1 0 1.27 0a0.63 0.63 0 1 0 -1.27 0M25.26 30.05a0.64 0.64 0 1 0 1.29 0a0.64 0.64 0 1 0 -1.29 0M28.78 38.14a0.65 0.65 0 1 0 1.31 0a0.65 0.65 0 1 0 -1.31 0M37.44 35.21a0.66 0.66 0 1 0 1.32 0a0.66 0.66 0 1 0 -1.32 0M35.19 26.01a0.67 0.67 0 1 0 1.34 0a0.67 0.67 0 1 0 -1.34 0M25.51 27.50a0.68 0.68 0 1 0 1.35 0a0.68 0.68 0 1 0 -1.35 0M26.17 37.56a0.69 0.69 0 1 0 1.37 0a0.69 0.69 0 1 0 -1.37 0M36.54 37.77a0.69 0.69 0 1 0 1.39 0a0.69 0.69 0 1 0 -1.39 0M37.67 27.17a0.70 0.70 0 1 0 1.40 0a0.70 0.70 0 1 0 -1.40 0M26.93 25.06a0.71 0.71 0 1 0 1.41 0a0.71 0.71 0 1 0 -1.41 0M23.82 35.83a0.71 0.71 0 1 0 1.43 0a0.71 0.71 0 1 0 -1.43 0M34.52 39.95a0.72 0.72 0 1 0 1.44 0a0.72 0.72 0 1 0 -1.44 0M39.66 29.42a0.73 0.73 0 1 0 1.45 0a0.73 0.73 0 1 0 -1.45 0M29.39 23.24a0.73 0.73 0 1 0 1.47 0a0.73 0.73 0 1 0 -1.47 0M22.19 33.13a0.74 0.74 0 1 0 1.48 0a0.74 0.74 0 1 0 -1.48 0M31.59 41.31a0.75 0.75 0 1 0 1.49 0a0.75 0.75 0 1 0 -1.49 0M40.73 32.49a0.75 0.75 0 1 0 1.50 0a0.75 0.75 0 1 0 -1.50 0M32.58 22.43a0.76 0.76 0 1 0 1.52 0a0.76 0.76 0 1 0 -1.52 0M21.65 29.79a0.76 0.76 0 1 0 1.53 0a0.76 0.76 0 1 0 -1.53 0M28.14 41.51a0.77 0.77 0 1 0 1.54 0a0.77 0.77 0 1 0 -1.54 0"/><path fill="#8A5A36" d="M31.67 30.20a0.48 0.48 0 1 0 0.97 0a0.48 0.48 0 1 0 -0.97 0M28.97 31.55a0.51 0.51 0 1 0 1.02 0a0.51 0.51 0 1 0 -1.02 0M30.66 35.03a0.53 0.53 0 1 0 1.06 0a0.53 0.53 0 1 0 -1.06 0M34.85 33.24a0.55 0.55 0 1 0 1.09 0a0.55 0.55 0 1 0 -1.09 0M33.15 28.33a0.56 0.56 0 1 0 1.12 0a0.56 0.56 0 1 0 -1.12 0M27.59 29.78a0.58 0.58 0 1 0 1.15 0a0.58 0.58 0 1 0 -1.15 0M28.66 35.92a0.59 0.59 0 1 0 1.18 0a0.59 0.59 0 1 0 -1.18 0M35.32 35.30a0.60 0.60 0 1 0 1.20 0a0.60 0.60 0 1 0 -1.20 0M35.24 28.17a0.61 0.61 0 1 0 1.22 0a0.61 0.61 0 1 0 -1.22 0M27.71 27.60a0.62 0.62 0 1 0 1.24 0a0.62 0.62 0 1 0 -1.24 0M26.44 35.43a0.63 0.63 0 1 0 1.26 0a0.63 0.63 0 1 0 -1.26 0M34.48 37.44a0.64 0.64 0 1 0 1.28 0a0.64 0.64 0 1 0 -1.28 0M37.28 29.26a0.65 0.65 0 1 0 1.30 0a0.65 0.65 0 1 0 -1.30 0M29.05 25.63a0.66 0.66 0 1 0 1.31 0a0.66 0.66 0 1 0 -1.31 0M24.56 33.79a0.67 0.67 0 1 0 1.33 0a0.67 0.67 0 1 0 -1.33 0M32.55 39.14a0.67 0.67 0 1 0 1.35 0a0.67 0.67 0 1 0 -1.35 0M38.76 31.38a0.68 0.68 0 1 0 1.36 0a0.68 0.68 0 1 0 -1.36 0M31.35 24.32a0.69 0.69 0 1 0 1.38 0a0.69 0.69 0 1 0 -1.38 0M23.45 31.27a0.70 0.70 0 1 0 1.39 0a0.70 0.70 0 1 0 -1.39 0M29.85 39.96a0.70 0.70 0 1 0 1.41 0a0.70 0.70 0 1 0 -1.41 0M39.29 34.19a0.71 0.71 0 1 0 1.42 0a0.71 0.71 0 1 0 -1.42 0M34.24 24.04a0.72 0.72 0 1 0 1.43 0a0.72 0.72 0 1 0 -1.43 0M23.43 28.28a0.72 0.72 0 1 0 1.45 0a0.72 0.72 0 1 0 -1.45 0M26.78 39.65a0.73 0.73 0 1 0 1.46 0a0.73 0.73 0 1 0 -1.46 0M38.64 37.24a0.74 0.74 0 1 0 1.47 0a0.74 0.74 0 1 0 -1.47 0M37.24 24.97a0.74 0.74 0 1 0 1.49 0a0.74 0.74 0 1 0 -1.49 0M24.65 25.30a0.75 0.75 0 1 0 1.50 0a0.75 0.75 0 1 0 -1.50 0M23.86 38.10a0.76 0.76 0 1 0 1.51 0a0.76 0.76 0 1 0 -1.51 0M36.77 40.03a0.76 0.76 0 1 0 1.52 0a0.76 0.76 0 1 0 -1.52 0M39.86 27.11a0.77 0.77 0 1 0 1.53 0a0.77 0.77 0 1 0 -1.53 0"/><ellipse cx="28.8" cy="28.4" rx="4.2" ry="2.6" fill="#FFF1C9" opacity=".13" transform="rotate(-30 28.8 28.4)"/></svg>
+        <span class="marca__nombre">Glow<span>Lab</span></span>
+      </a>
+      <div class="topbar__acciones">
+        <a class="chip-cliente" id="chip-cliente" href="cliente.html"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span class="chip-cliente__texto">Ingresar</span></a>
+        <a class="btn-admin" href="admin.html" aria-label="Panel de administración" title="Panel de administración"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4.5 6v5.5c0 4.8 3.2 8 7.5 9.5 4.3-1.5 7.5-4.7 7.5-9.5V6z"/><path d="m9 12 2 2 4-4"/></svg><span>Admin</span></a>
+      </div>
+    </div>
+  </header>
+
+  <main class="contenedor">
+    <!-- Sin sesión: ingresar o crear cuenta -->
+    <section id="vista-invitado" class="oculto">
+      <div class="encabezado animar" data-fondo="sol">
+        <p class="sobretitulo">GlowClub · tu cuenta segura</p>
+        <h1 class="encabezado__titulo">Tu <em>cuenta</em>, tu brillo</h1>
+        <p class="texto-sec mt-8 ancho-max-58ch">Crea tu usuario con contraseña y recibe tu código <strong>GLOW-XXXX</strong>. Con él sumas puntos, desbloqueas descuentos y te avisamos de los exclusivos antes de que se agoten.</p>
+      </div>
+      <div class="seccion layout-dos" data-fondo="crema">
+        <div class="tarjeta animar acceso">
+          <div class="pestanas" role="tablist" aria-label="Acceso">
+            <button class="pestana activa" type="button" role="tab" id="tab-ingresar" aria-selected="true" aria-controls="panel-ingresar"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/></svg> Ingresar</button>
+            <button class="pestana" type="button" role="tab" id="tab-crear" aria-selected="false" aria-controls="panel-crear"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c.6 4.2 2.8 6.4 7 7-4.2.6-6.4 2.8-7 7-.6-4.2-2.8-6.4-7-7 4.2-.6 6.4-2.8 7-7z"/><path d="M19 15.5c.3 1.6 1 2.3 2.5 2.5-1.5.3-2.2 1-2.5 2.5-.3-1.5-1-2.2-2.5-2.5 1.5-.2 2.2-.9 2.5-2.5z"/></svg> Crear cuenta</button>
+          </div>
+
+          <div id="panel-ingresar" role="tabpanel" aria-labelledby="tab-ingresar">
+            <form id="form-login" class="form-grid" novalidate>
+              <div class="campo"><label for="login-id">Código o correo</label><input class="input" id="login-id" autocomplete="username" placeholder="GLOW-1042 o laura@correo.com" required /></div>
+              <div class="campo"><label for="login-clave">Contraseña</label>
+                <div class="input-clave"><input class="input" id="login-clave" type="password" autocomplete="current-password" required />
+                  <button class="btn-icono btn-icono--peq" type="button" data-ver-clave="login-clave" aria-label="Mostrar contraseña"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 13s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6z"/><circle cx="12" cy="13" r="2.8"/><path d="M12 3.5v2M6.3 5l1 1.6M17.7 5l-1 1.6"/></svg></button></div></div>
+              <p class="form-error" id="login-error" role="alert"></p>
+              <button class="btn btn--primario btn--bloque" type="submit"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/></svg> Ingresar</button>
+            </form>
+            <form id="form-primera-clave" class="form-grid oculto" novalidate>
+              <div class="aviso-seguro"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/></svg> <span>Tu cuenta <strong id="pc-codigo"></strong> se creó antes de que existieran las contraseñas. Crea la tuya para proteger tus puntos.</span></div>
+              <div class="campo"><label for="pc-clave">Nueva contraseña</label><input class="input" id="pc-clave" type="password" autocomplete="new-password" placeholder="Mínimo 8 caracteres, letras y números" /></div>
+              <div class="campo"><label for="pc-clave2">Repite la contraseña</label><input class="input" id="pc-clave2" type="password" autocomplete="new-password" /></div>
+              <p class="form-error" id="pc-error" role="alert"></p>
+              <div class="acciones"><button class="btn btn--primario" type="submit">Guardar y entrar</button>
+                <button class="btn btn--texto" type="button" id="btn-pc-cancelar">Volver</button></div>
+            </form>
+          </div>
+
+          <div id="panel-crear" role="tabpanel" aria-labelledby="tab-crear" class="oculto">
+            <form id="form-registro" class="form-grid form-grid--2" novalidate>
+              <div class="campo"><label for="reg-nombre">Nombre *</label><input class="input" id="reg-nombre" maxlength="100" placeholder="Laura Gómez" autocomplete="name" required /></div>
+              <div class="campo"><label for="reg-email">Correo *</label><input class="input" id="reg-email" type="email" maxlength="120" placeholder="laura@correo.com" autocomplete="email" required /></div>
+              <div class="campo"><label for="reg-contacto">Celular (opcional)</label><input class="input" id="reg-contacto" inputmode="tel" maxlength="100" placeholder="300 123 4567" autocomplete="tel" /></div>
+              <div class="campo"><label for="reg-clave">Contraseña *</label>
+                <div class="input-clave"><input class="input" id="reg-clave" type="password" autocomplete="new-password" placeholder="8+ caracteres, letras y números" required />
+                  <button class="btn-icono btn-icono--peq" type="button" data-ver-clave="reg-clave" aria-label="Mostrar contraseña"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 13s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6z"/><circle cx="12" cy="13" r="2.8"/><path d="M12 3.5v2M6.3 5l1 1.6M17.7 5l-1 1.6"/></svg></button></div>
+                <div class="fuerza" aria-hidden="true"><span id="reg-fuerza"></span></div></div>
+              <div class="campo"><label for="reg-clave2">Repite la contraseña *</label><input class="input" id="reg-clave2" type="password" autocomplete="new-password" required /></div>
+              <label class="check campo--ancho"><input type="checkbox" id="reg-alertas" checked /> <span>Quiero alertas en mi correo sobre <strong>productos exclusivos</strong> a punto de agotarse</span></label>
+              <p class="form-error campo--ancho" id="reg-error" role="alert"></p>
+              <button class="btn btn--primario btn--bloque campo--ancho" type="submit"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c.6 4.2 2.8 6.4 7 7-4.2.6-6.4 2.8-7 7-.6-4.2-2.8-6.4-7-7 4.2-.6 6.4-2.8 7-7z"/><path d="M19 15.5c.3 1.6 1 2.3 2.5 2.5-1.5.3-2.2 1-2.5 2.5-.3-1.5-1-2.2-2.5-2.5 1.5-.2 2.2-.9 2.5-2.5z"/></svg> Crear mi cuenta</button>
+            </form>
+          </div>
+        </div>
+        <div class="lista lista--amplia">
+          <div class="tarjeta tarjeta--crema animar">
+            <div class="beneficios beneficios--plano">
+              <p class="beneficios__titulo"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.6c1.5 1.7 1.5 3.7 0 5.4-1.5-1.7-1.5-3.7 0-5.4z" transform="rotate(0 12 12)"/><path d="M12 2.6c1.5 1.7 1.5 3.7 0 5.4-1.5-1.7-1.5-3.7 0-5.4z" transform="rotate(45 12 12)"/><path d="M12 2.6c1.5 1.7 1.5 3.7 0 5.4-1.5-1.7-1.5-3.7 0-5.4z" transform="rotate(90 12 12)"/><path d="M12 2.6c1.5 1.7 1.5 3.7 0 5.4-1.5-1.7-1.5-3.7 0-5.4z" transform="rotate(135 12 12)"/><path d="M12 2.6c1.5 1.7 1.5 3.7 0 5.4-1.5-1.7-1.5-3.7 0-5.4z" transform="rotate(180 12 12)"/><path d="M12 2.6c1.5 1.7 1.5 3.7 0 5.4-1.5-1.7-1.5-3.7 0-5.4z" transform="rotate(225 12 12)"/><path d="M12 2.6c1.5 1.7 1.5 3.7 0 5.4-1.5-1.7-1.5-3.7 0-5.4z" transform="rotate(270 12 12)"/><path d="M12 2.6c1.5 1.7 1.5 3.7 0 5.4-1.5-1.7-1.5-3.7 0-5.4z" transform="rotate(315 12 12)"/><circle cx="12" cy="12" r="3.3"/></svg> Crea un usuario y tendrás beneficios</p>
+              <ul>
+                <li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c.6 4.2 2.8 6.4 7 7-4.2.6-6.4 2.8-7 7-.6-4.2-2.8-6.4-7-7 4.2-.6 6.4-2.8 7-7z"/><path d="M19 15.5c.3 1.6 1 2.3 2.5 2.5-1.5.3-2.2 1-2.5 2.5-.3-1.5-1-2.2-2.5-2.5 1.5-.2 2.2-.9 2.5-2.5z"/></svg> <span><strong>1 punto por cada $1.000</strong>: con 100 pts eres PLATA (5% de descuento) y con 300 pts ORO (10%)</span></li>
+                <li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8.5a6 6 0 0 1 12 0c0 6.5 2.5 8.5 2.5 8.5h-17S6 15 6 8.5"/><path d="M10.2 20.5a2 2 0 0 0 3.6 0"/></svg> <span><strong>Alertas por correo</strong> cuando un producto exclusivo esté a punto de agotarse</span></li>
+                <li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 3.5 7.5v9L12 21l8.5-4.5v-9z"/><path d="M3.5 7.5 12 12l8.5-4.5M12 12v9M7.8 5.2l8.4 4.6"/></svg> <span>Historial y seguimiento de todos tus pedidos</span></li>
+                <li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg> <span>Devoluciones en línea dentro de los 30 días siguientes a la entrega</span></li>
+                <li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 7 8.5 6.5L20.5 7"/></svg> <span>Respuestas del equipo a tus mensajes del buzón</span></li>
+              </ul>
+            </div>
+          </div>
+          <div class="tarjeta animar">
+            <h2 class="tarjeta__titulo"><svg class="ico ico--acento" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6.5h11v9.5H3z"/><path d="M14 9.5h4l3 3.5v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg> Rastrear un pedido</h2>
+            <p class="texto-peq texto-sec">También si compraste sin registrarte.</p>
+            <form class="campo-con-boton form-rastrear mt-12">
+              <label class="sr-only" for="rastrear-invitado">Código de seguimiento</label>
+              <input class="input input--codigo" id="rastrear-invitado" placeholder="GLW-7K2Q9M" autocomplete="off" />
+              <button class="btn btn--girasol" type="submit">Rastrear</button>
+            </form>
+            <div class="resultado-rastreo"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Con sesión -->
+    <section id="vista-perfil" class="oculto">
+      <div class="perfil animar" id="perfil-cabecera" data-fondo="sol"></div>
+      <div class="seccion layout-dos" data-fondo="hoja">
+        <div class="lista lista--amplia">
+          <div class="tarjeta" id="pedidos">
+            <div class="seccion__cabecera"><h2 class="seccion__titulo"><span class="adorno"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.6c1.5 1.7 1.5 3.7 0 5.4-1.5-1.7-1.5-3.7 0-5.4z" transform="rotate(0 12 12)"/><path d="M12 2.6c1.5 1.7 1.5 3.7 0 5.4-1.5-1.7-1.5-3.7 0-5.4z" transform="rotate(45 12 12)"/><path d="M12 2.6c1.5 1.7 1.5 3.7 0 5.4-1.5-1.7-1.5-3.7 0-5.4z" transform="rotate(90 12 12)"/><path d="M12 2.6c1.5 1.7 1.5 3.7 0 5.4-1.5-1.7-1.5-3.7 0-5.4z" transform="rotate(135 12 12)"/><path d="M12 2.6c1.5 1.7 1.5 3.7 0 5.4-1.5-1.7-1.5-3.7 0-5.4z" transform="rotate(180 12 12)"/><path d="M12 2.6c1.5 1.7 1.5 3.7 0 5.4-1.5-1.7-1.5-3.7 0-5.4z" transform="rotate(225 12 12)"/><path d="M12 2.6c1.5 1.7 1.5 3.7 0 5.4-1.5-1.7-1.5-3.7 0-5.4z" transform="rotate(270 12 12)"/><path d="M12 2.6c1.5 1.7 1.5 3.7 0 5.4-1.5-1.7-1.5-3.7 0-5.4z" transform="rotate(315 12 12)"/><circle cx="12" cy="12" r="3.3"/></svg></span>Mis pedidos</h2></div>
+            <div class="lista" id="lista-pedidos"><div class="cargando alto-min-90"></div></div>
+          </div>
+          <div class="tarjeta" id="devoluciones">
+            <h2 class="tarjeta__titulo"><svg class="ico ico--acento" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg> Mis devoluciones</h2>
+            <p class="texto-peq texto-sec" id="devoluciones-plazo">Puedes pedir la devolución de un pedido entregado.</p>
+            <div class="lista mt-12" id="lista-devoluciones"></div>
+          </div>
+        </div>
+        <aside class="layout-dos__lateral lista lista--amplia">
+          <div class="tarjeta" id="perfil-fidelidad"></div>
+          <div class="tarjeta tarjeta--crema" id="beneficios">
+            <h2 class="tarjeta__titulo"><svg class="ico ico--acento" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8.5a6 6 0 0 1 12 0c0 6.5 2.5 8.5 2.5 8.5h-17S6 15 6 8.5"/><path d="M10.2 20.5a2 2 0 0 0 3.6 0"/></svg> Mis beneficios</h2>
+            <label class="interruptor mt-10">
+              <input type="checkbox" id="chk-alertas" />
+              <span class="interruptor__pista"></span>
+              <span><strong>Alertas de exclusivos</strong><small id="alertas-destino">Te escribimos cuando un exclusivo esté por agotarse</small></span>
+            </label>
+            <h3 class="hoja__sub"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 7 8.5 6.5L20.5 7"/></svg> Últimos correos</h3>
+            <div class="lista" id="lista-correos"></div>
+          </div>
+          <div class="tarjeta">
+            <h2 class="tarjeta__titulo"><svg class="ico ico--acento" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6.5h11v9.5H3z"/><path d="M14 9.5h4l3 3.5v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg> Rastrear un pedido</h2>
+            <form class="campo-con-boton form-rastrear mt-12">
+              <label class="sr-only" for="rastrear-perfil">Código de seguimiento</label>
+              <input class="input input--codigo" id="rastrear-perfil" placeholder="GLW-7K2Q9M" autocomplete="off" />
+              <button class="btn btn--girasol" type="submit">Rastrear</button>
+            </form>
+            <div class="resultado-rastreo"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Buzón de sugerencias (con o sin cuenta) -->
+    <section class="seccion buzon oculto" id="buzon" data-fondo="crema">
+      <div class="buzon__caja tarjeta animar">
+        <svg class="buzon__girasol" viewBox="0 0 64 64" aria-hidden="true"><defs><radialGradient id="gap5" gradientUnits="userSpaceOnUse" cx="32" cy="32" r="30"><stop offset=".3" stop-color="#9C4A06"/><stop offset=".65" stop-color="#D97706"/><stop offset="1" stop-color="#F29F16"/></radialGradient><radialGradient id="gfp5" gradientUnits="userSpaceOnUse" cx="32" cy="32" r="29"><stop offset=".32" stop-color="#E8870C"/><stop offset=".6" stop-color="#FFC837"/><stop offset=".9" stop-color="#FFDF7E"/><stop offset="1" stop-color="#FFF1C9"/></radialGradient><radialGradient id="gcp5" cx=".42" cy=".38" r=".7"><stop offset="0" stop-color="#7A4B2C"/><stop offset=".55" stop-color="#3B2314"/><stop offset="1" stop-color="#1E1008"/></radialGradient></defs><g class="girasol__petalos"><g class="girasol__capa-atras" fill="url(#gap5)"><path d="M32 23.00C27.40 15.25 28.32 5.50 32 1.50C35.68 5.50 36.60 15.25 32 23.00Z" transform="rotate(11.25 32 32)"/><path d="M32 23.00C27.40 15.25 28.32 5.50 32 1.50C35.68 5.50 36.60 15.25 32 23.00Z" transform="rotate(33.75 32 32)"/><path d="M32 23.00C27.40 15.25 28.32 5.50 32 1.50C35.68 5.50 36.60 15.25 32 23.00Z" transform="rotate(56.25 32 32)"/><path d="M32 23.00C27.40 15.25 28.32 5.50 32 1.50C35.68 5.50 36.60 15.25 32 23.00Z" transform="rotate(78.75 32 32)"/><path d="M32 23.00C27.40 15.25 28.32 5.50 32 1.50C35.68 5.50 36.60 15.25 32 23.00Z" transform="rotate(101.25 32 32)"/><path d="M32 23.00C27.40 15.25 28.32 5.50 32 1.50C35.68 5.50 36.60 15.25 32 23.00Z" transform="rotate(123.75 32 32)"/><path d="M32 23.00C27.40 15.25 28.32 5.50 32 1.50C35.68 5.50 36.60 15.25 32 23.00Z" transform="rotate(146.25 32 32)"/><path d="M32 23.00C27.40 15.25 28.32 5.50 32 1.50C35.68 5.50 36.60 15.25 32 23.00Z" transform="rotate(168.75 32 32)"/><path d="M32 23.00C27.40 15.25 28.32 5.50 32 1.50C35.68 5.50 36.60 15.25 32 23.00Z" transform="rotate(191.25 32 32)"/><path d="M32 23.00C27.40 15.25 28.32 5.50 32 1.50C35.68 5.50 36.60 15.25 32 23.00Z" transform="rotate(213.75 32 32)"/><path d="M32 23.00C27.40 15.25 28.32 5.50 32 1.50C35.68 5.50 36.60 15.25 32 23.00Z" transform="rotate(236.25 32 32)"/><path d="M32 23.00C27.40 15.25 28.32 5.50 32 1.50C35.68 5.50 36.60 15.25 32 23.00Z" transform="rotate(258.75 32 32)"/><path d="M32 23.00C27.40 15.25 28.32 5.50 32 1.50C35.68 5.50 36.60 15.25 32 23.00Z" transform="rotate(281.25 32 32)"/><path d="M32 23.00C27.40 15.25 28.32 5.50 32 1.50C35.68 5.50 36.60 15.25 32 23.00Z" transform="rotate(303.75 32 32)"/><path d="M32 23.00C27.40 15.25 28.32 5.50 32 1.50C35.68 5.50 36.60 15.25 32 23.00Z" transform="rotate(326.25 32 32)"/><path d="M32 23.00C27.40 15.25 28.32 5.50 32 1.50C35.68 5.50 36.60 15.25 32 23.00Z" transform="rotate(348.75 32 32)"/></g><g class="girasol__capa-frente" fill="url(#gfp5)"><path d="M32 23.00C27.10 16.00 28.08 7.00 32 3.00C35.92 7.00 36.90 16.00 32 23.00Z" transform="rotate(0.00 32 32)"/><path d="M32 23.00C27.10 16.00 28.08 7.00 32 3.00C35.92 7.00 36.90 16.00 32 23.00Z" transform="rotate(22.50 32 32)"/><path d="M32 23.00C27.10 16.00 28.08 7.00 32 3.00C35.92 7.00 36.90 16.00 32 23.00Z" transform="rotate(45.00 32 32)"/><path d="M32 23.00C27.10 16.00 28.08 7.00 32 3.00C35.92 7.00 36.90 16.00 32 23.00Z" transform="rotate(67.50 32 32)"/><path d="M32 23.00C27.10 16.00 28.08 7.00 32 3.00C35.92 7.00 36.90 16.00 32 23.00Z" transform="rotate(90.00 32 32)"/><path d="M32 23.00C27.10 16.00 28.08 7.00 32 3.00C35.92 7.00 36.90 16.00 32 23.00Z" transform="rotate(112.50 32 32)"/><path d="M32 23.00C27.10 16.00 28.08 7.00 32 3.00C35.92 7.00 36.90 16.00 32 23.00Z" transform="rotate(135.00 32 32)"/><path d="M32 23.00C27.10 16.00 28.08 7.00 32 3.00C35.92 7.00 36.90 16.00 32 23.00Z" transform="rotate(157.50 32 32)"/><path d="M32 23.00C27.10 16.00 28.08 7.00 32 3.00C35.92 7.00 36.90 16.00 32 23.00Z" transform="rotate(180.00 32 32)"/><path d="M32 23.00C27.10 16.00 28.08 7.00 32 3.00C35.92 7.00 36.90 16.00 32 23.00Z" transform="rotate(202.50 32 32)"/><path d="M32 23.00C27.10 16.00 28.08 7.00 32 3.00C35.92 7.00 36.90 16.00 32 23.00Z" transform="rotate(225.00 32 32)"/><path d="M32 23.00C27.10 16.00 28.08 7.00 32 3.00C35.92 7.00 36.90 16.00 32 23.00Z" transform="rotate(247.50 32 32)"/><path d="M32 23.00C27.10 16.00 28.08 7.00 32 3.00C35.92 7.00 36.90 16.00 32 23.00Z" transform="rotate(270.00 32 32)"/><path d="M32 23.00C27.10 16.00 28.08 7.00 32 3.00C35.92 7.00 36.90 16.00 32 23.00Z" transform="rotate(292.50 32 32)"/><path d="M32 23.00C27.10 16.00 28.08 7.00 32 3.00C35.92 7.00 36.90 16.00 32 23.00Z" transform="rotate(315.00 32 32)"/><path d="M32 23.00C27.10 16.00 28.08 7.00 32 3.00C35.92 7.00 36.90 16.00 32 23.00Z" transform="rotate(337.50 32 32)"/></g><g class="girasol__venas" fill="none" stroke="#C26A06" stroke-width=".45" stroke-linecap="round" opacity=".55"><path d="M32 20L32 6M32 17l-1.6 -6M32 17l1.6 -6" transform="rotate(0.0 32 32)"/><path d="M32 20L32 6M32 17l-1.6 -6M32 17l1.6 -6" transform="rotate(22.5 32 32)"/><path d="M32 20L32 6M32 17l-1.6 -6M32 17l1.6 -6" transform="rotate(45.0 32 32)"/><path d="M32 20L32 6M32 17l-1.6 -6M32 17l1.6 -6" transform="rotate(67.5 32 32)"/><path d="M32 20L32 6M32 17l-1.6 -6M32 17l1.6 -6" transform="rotate(90.0 32 32)"/><path d="M32 20L32 6M32 17l-1.6 -6M32 17l1.6 -6" transform="rotate(112.5 32 32)"/><path d="M32 20L32 6M32 17l-1.6 -6M32 17l1.6 -6" transform="rotate(135.0 32 32)"/><path d="M32 20L32 6M32 17l-1.6 -6M32 17l1.6 -6" transform="rotate(157.5 32 32)"/><path d="M32 20L32 6M32 17l-1.6 -6M32 17l1.6 -6" transform="rotate(180.0 32 32)"/><path d="M32 20L32 6M32 17l-1.6 -6M32 17l1.6 -6" transform="rotate(202.5 32 32)"/><path d="M32 20L32 6M32 17l-1.6 -6M32 17l1.6 -6" transform="rotate(225.0 32 32)"/><path d="M32 20L32 6M32 17l-1.6 -6M32 17l1.6 -6" transform="rotate(247.5 32 32)"/><path d="M32 20L32 6M32 17l-1.6 -6M32 17l1.6 -6" transform="rotate(270.0 32 32)"/><path d="M32 20L32 6M32 17l-1.6 -6M32 17l1.6 -6" transform="rotate(292.5 32 32)"/><path d="M32 20L32 6M32 17l-1.6 -6M32 17l1.6 -6" transform="rotate(315.0 32 32)"/><path d="M32 20L32 6M32 17l-1.6 -6M32 17l1.6 -6" transform="rotate(337.5 32 32)"/></g></g><circle cx="32" cy="32" r="12.6" fill="#B86A10" opacity=".55"/><path class="girasol__floretes" fill="#F7B52C" d="M42.65 32.00a0.95 0.95 0 1 0 1.90 0a0.95 0.95 0 1 0 -1.90 0M42.36 34.58a0.95 0.95 0 1 0 1.90 0a0.95 0.95 0 1 0 -1.90 0M41.50 37.03a0.95 0.95 0 1 0 1.90 0a0.95 0.95 0 1 0 -1.90 0M40.12 39.23a0.95 0.95 0 1 0 1.90 0a0.95 0.95 0 1 0 -1.90 0M38.28 41.07a0.95 0.95 0 1 0 1.90 0a0.95 0.95 0 1 0 -1.90 0M36.08 42.45a0.95 0.95 0 1 0 1.90 0a0.95 0.95 0 1 0 -1.90 0M33.63 43.31a0.95 0.95 0 1 0 1.90 0a0.95 0.95 0 1 0 -1.90 0M31.05 43.60a0.95 0.95 0 1 0 1.90 0a0.95 0.95 0 1 0 -1.90 0M28.47 43.31a0.95 0.95 0 1 0 1.90 0a0.95 0.95 0 1 0 -1.90 0M26.02 42.45a0.95 0.95 0 1 0 1.90 0a0.95 0.95 0 1 0 -1.90 0M23.82 41.07a0.95 0.95 0 1 0 1.90 0a0.95 0.95 0 1 0 -1.90 0M21.98 39.23a0.95 0.95 0 1 0 1.90 0a0.95 0.95 0 1 0 -1.90 0M20.60 37.03a0.95 0.95 0 1 0 1.90 0a0.95 0.95 0 1 0 -1.90 0M19.74 34.58a0.95 0.95 0 1 0 1.90 0a0.95 0.95 0 1 0 -1.90 0M19.45 32.00a0.95 0.95 0 1 0 1.90 0a0.95 0.95 0 1 0 -1.90 0M19.74 29.42a0.95 0.95 0 1 0 1.90 0a0.95 0.95 0 1 0 -1.90 0M20.60 26.97a0.95 0.95 0 1 0 1.90 0a0.95 0.95 0 1 0 -1.90 0M21.98 24.77a0.95 0.95 0 1 0 1.90 0a0.95 0.95 0 1 0 -1.90 0M23.82 22.93a0.95 0.95 0 1 0 1.90 0a0.95 0.95 0 1 0 -1.90 0M26.02 21.55a0.95 0.95 0 1 0 1.90 0a0.95 0.95 0 1 0 -1.90 0M28.47 20.69a0.95 0.95 0 1 0 1.90 0a0.95 0.95 0 1 0 -1.90 0M31.05 20.40a0.95 0.95 0 1 0 1.90 0a0.95 0.95 0 1 0 -1.90 0M33.63 20.69a0.95 0.95 0 1 0 1.90 0a0.95 0.95 0 1 0 -1.90 0M36.08 21.55a0.95 0.95 0 1 0 1.90 0a0.95 0.95 0 1 0 -1.90 0M38.28 22.93a0.95 0.95 0 1 0 1.90 0a0.95 0.95 0 1 0 -1.90 0M40.12 24.77a0.95 0.95 0 1 0 1.90 0a0.95 0.95 0 1 0 -1.90 0M41.50 26.97a0.95 0.95 0 1 0 1.90 0a0.95 0.95 0 1 0 -1.90 0M42.36 29.42a0.95 0.95 0 1 0 1.90 0a0.95 0.95 0 1 0 -1.90 0"/><circle class="girasol__centro" cx="32" cy="32" r="10.8" fill="url(#gcp5)"/><path fill="#1A0D05" d="M30.59 32.86a0.46 0.46 0 1 0 0.93 0a0.46 0.46 0 1 0 -0.93 0M32.85 33.76a0.50 0.50 0 1 0 1.00 0a0.50 0.50 0 1 0 -1.00 0M33.89 30.46a0.52 0.52 0 1 0 1.04 0a0.52 0.52 0 1 0 -1.04 0M29.90 28.99a0.54 0.54 0 1 0 1.08 0a0.54 0.54 0 1 0 -1.08 0M27.90 33.47a0.55 0.55 0 1 0 1.11 0a0.55 0.55 0 1 0 -1.11 0M32.70 36.05a0.57 0.57 0 1 0 1.14 0a0.57 0.57 0 1 0 -1.14 0M35.93 31.01a0.58 0.58 0 1 0 1.16 0a0.58 0.58 0 1 0 -1.16 0M30.77 27.08a0.59 0.59 0 1 0 1.19 0a0.59 0.59 0 1 0 -1.19 0M26.12 32.22a0.60 0.60 0 1 0 1.21 0a0.60 0.60 0 1 0 -1.21 0M31.13 37.57a0.62 0.62 0 1 0 1.23 0a0.62 0.62 0 1 0 -1.23 0M37.19 32.78a0.63 0.63 0 1 0 1.25 0a0.63 0.63 0 1 0 -1.25 0M32.71 26.01a0.63 0.63 0 1 0 1.27 0a0.63 0.63 0 1 0 -1.27 0M25.26 30.05a0.64 0.64 0 1 0 1.29 0a0.64 0.64 0 1 0 -1.29 0M28.78 38.14a0.65 0.65 0 1 0 1.31 0a0.65 0.65 0 1 0 -1.31 0M37.44 35.21a0.66 0.66 0 1 0 1.32 0a0.66 0.66 0 1 0 -1.32 0M35.19 26.01a0.67 0.67 0 1 0 1.34 0a0.67 0.67 0 1 0 -1.34 0M25.51 27.50a0.68 0.68 0 1 0 1.35 0a0.68 0.68 0 1 0 -1.35 0M26.17 37.56a0.69 0.69 0 1 0 1.37 0a0.69 0.69 0 1 0 -1.37 0M36.54 37.77a0.69 0.69 0 1 0 1.39 0a0.69 0.69 0 1 0 -1.39 0M37.67 27.17a0.70 0.70 0 1 0 1.40 0a0.70 0.70 0 1 0 -1.40 0M26.93 25.06a0.71 0.71 0 1 0 1.41 0a0.71 0.71 0 1 0 -1.41 0M23.82 35.83a0.71 0.71 0 1 0 1.43 0a0.71 0.71 0 1 0 -1.43 0M34.52 39.95a0.72 0.72 0 1 0 1.44 0a0.72 0.72 0 1 0 -1.44 0M39.66 29.42a0.73 0.73 0 1 0 1.45 0a0.73 0.73 0 1 0 -1.45 0M29.39 23.24a0.73 0.73 0 1 0 1.47 0a0.73 0.73 0 1 0 -1.47 0M22.19 33.13a0.74 0.74 0 1 0 1.48 0a0.74 0.74 0 1 0 -1.48 0M31.59 41.31a0.75 0.75 0 1 0 1.49 0a0.75 0.75 0 1 0 -1.49 0M40.73 32.49a0.75 0.75 0 1 0 1.50 0a0.75 0.75 0 1 0 -1.50 0M32.58 22.43a0.76 0.76 0 1 0 1.52 0a0.76 0.76 0 1 0 -1.52 0M21.65 29.79a0.76 0.76 0 1 0 1.53 0a0.76 0.76 0 1 0 -1.53 0M28.14 41.51a0.77 0.77 0 1 0 1.54 0a0.77 0.77 0 1 0 -1.54 0"/><path fill="#8A5A36" d="M31.67 30.20a0.48 0.48 0 1 0 0.97 0a0.48 0.48 0 1 0 -0.97 0M28.97 31.55a0.51 0.51 0 1 0 1.02 0a0.51 0.51 0 1 0 -1.02 0M30.66 35.03a0.53 0.53 0 1 0 1.06 0a0.53 0.53 0 1 0 -1.06 0M34.85 33.24a0.55 0.55 0 1 0 1.09 0a0.55 0.55 0 1 0 -1.09 0M33.15 28.33a0.56 0.56 0 1 0 1.12 0a0.56 0.56 0 1 0 -1.12 0M27.59 29.78a0.58 0.58 0 1 0 1.15 0a0.58 0.58 0 1 0 -1.15 0M28.66 35.92a0.59 0.59 0 1 0 1.18 0a0.59 0.59 0 1 0 -1.18 0M35.32 35.30a0.60 0.60 0 1 0 1.20 0a0.60 0.60 0 1 0 -1.20 0M35.24 28.17a0.61 0.61 0 1 0 1.22 0a0.61 0.61 0 1 0 -1.22 0M27.71 27.60a0.62 0.62 0 1 0 1.24 0a0.62 0.62 0 1 0 -1.24 0M26.44 35.43a0.63 0.63 0 1 0 1.26 0a0.63 0.63 0 1 0 -1.26 0M34.48 37.44a0.64 0.64 0 1 0 1.28 0a0.64 0.64 0 1 0 -1.28 0M37.28 29.26a0.65 0.65 0 1 0 1.30 0a0.65 0.65 0 1 0 -1.30 0M29.05 25.63a0.66 0.66 0 1 0 1.31 0a0.66 0.66 0 1 0 -1.31 0M24.56 33.79a0.67 0.67 0 1 0 1.33 0a0.67 0.67 0 1 0 -1.33 0M32.55 39.14a0.67 0.67 0 1 0 1.35 0a0.67 0.67 0 1 0 -1.35 0M38.76 31.38a0.68 0.68 0 1 0 1.36 0a0.68 0.68 0 1 0 -1.36 0M31.35 24.32a0.69 0.69 0 1 0 1.38 0a0.69 0.69 0 1 0 -1.38 0M23.45 31.27a0.70 0.70 0 1 0 1.39 0a0.70 0.70 0 1 0 -1.39 0M29.85 39.96a0.70 0.70 0 1 0 1.41 0a0.70 0.70 0 1 0 -1.41 0M39.29 34.19a0.71 0.71 0 1 0 1.42 0a0.71 0.71 0 1 0 -1.42 0M34.24 24.04a0.72 0.72 0 1 0 1.43 0a0.72 0.72 0 1 0 -1.43 0M23.43 28.28a0.72 0.72 0 1 0 1.45 0a0.72 0.72 0 1 0 -1.45 0M26.78 39.65a0.73 0.73 0 1 0 1.46 0a0.73 0.73 0 1 0 -1.46 0M38.64 37.24a0.74 0.74 0 1 0 1.47 0a0.74 0.74 0 1 0 -1.47 0M37.24 24.97a0.74 0.74 0 1 0 1.49 0a0.74 0.74 0 1 0 -1.49 0M24.65 25.30a0.75 0.75 0 1 0 1.50 0a0.75 0.75 0 1 0 -1.50 0M23.86 38.10a0.76 0.76 0 1 0 1.51 0a0.76 0.76 0 1 0 -1.51 0M36.77 40.03a0.76 0.76 0 1 0 1.52 0a0.76 0.76 0 1 0 -1.52 0M39.86 27.11a0.77 0.77 0 1 0 1.53 0a0.77 0.77 0 1 0 -1.53 0"/><ellipse cx="28.8" cy="28.4" rx="4.2" ry="2.6" fill="#FFF1C9" opacity=".13" transform="rotate(-30 28.8 28.4)"/></svg>
+        <div class="buzon__intro">
+          <p class="sobretitulo">Buzón GlowLab</p>
+          <h2 class="tarjeta__titulo"><svg class="ico ico--acento" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 7 8.5 6.5L20.5 7"/></svg> Cuéntanos qué piensas</h2>
+          <p class="texto-sec texto-peq">Sugerencias, ideas de productos, felicitaciones o quejas: el equipo las lee y te responde.</p>
+        </div>
+        <form id="form-buzon" class="form-grid form-grid--2" novalidate>
+          <div class="campo buzon__invitado"><label for="bz-nombre">Nombre</label><input class="input" id="bz-nombre" maxlength="100" autocomplete="name" /></div>
+          <div class="campo buzon__invitado"><label for="bz-email">Correo (para responderte)</label><input class="input" id="bz-email" type="email" maxlength="120" autocomplete="email" /></div>
+          <div class="campo"><label for="bz-tipo">Tipo de mensaje</label><select class="select" id="bz-tipo">
+              <option value="SUGERENCIA">Sugerencia</option><option value="IDEA_PRODUCTO">Idea de producto</option>
+              <option value="FELICITACION">Felicitación</option><option value="QUEJA">Queja</option></select></div>
+          <fieldset class="campo estrellas-campo"><legend>Tu calificación (opcional)</legend>
+            <div class="estrellas" id="bz-estrellas"><button type="button" class="estrella" data-valor="1" aria-label="1 de 5"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3.2 2.7 5.5 6.1.9-4.4 4.3 1 6.1L12 17.1 6.6 20l1-6.1-4.4-4.3 6.1-.9z"/></svg></button><button type="button" class="estrella" data-valor="2" aria-label="2 de 5"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3.2 2.7 5.5 6.1.9-4.4 4.3 1 6.1L12 17.1 6.6 20l1-6.1-4.4-4.3 6.1-.9z"/></svg></button><button type="button" class="estrella" data-valor="3" aria-label="3 de 5"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3.2 2.7 5.5 6.1.9-4.4 4.3 1 6.1L12 17.1 6.6 20l1-6.1-4.4-4.3 6.1-.9z"/></svg></button><button type="button" class="estrella" data-valor="4" aria-label="4 de 5"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3.2 2.7 5.5 6.1.9-4.4 4.3 1 6.1L12 17.1 6.6 20l1-6.1-4.4-4.3 6.1-.9z"/></svg></button><button type="button" class="estrella" data-valor="5" aria-label="5 de 5"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3.2 2.7 5.5 6.1.9-4.4 4.3 1 6.1L12 17.1 6.6 20l1-6.1-4.4-4.3 6.1-.9z"/></svg></button></div></fieldset>
+          <div class="campo campo--ancho"><label for="bz-mensaje">Mensaje *</label><textarea class="input" id="bz-mensaje" rows="4" maxlength="1000" placeholder="Me encantaría que..."></textarea></div>
+          <p class="form-error campo--ancho" id="bz-error" role="alert"></p>
+          <button class="btn btn--primario campo--ancho" type="submit"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 3 10 14"/><path d="m21 3-7 18-4-7-7-4z"/></svg> Enviar al buzón</button>
+        </form>
+        <div class="buzon__mios oculto" id="buzon-mios">
+          <h3 class="hoja__sub"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1h-9l-5 4v-4H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/><path d="M8 10h8M8 13h5"/></svg> Mis mensajes</h3>
+          <div class="lista" id="lista-sugerencias"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal: cuenta creada -->
+  <div class="modal oculto" id="modal-codigo" role="dialog" aria-modal="true" aria-labelledby="titulo-codigo">
+    <div class="modal__caja">
+      <div class="modal__cabecera">
+        <div><p class="sobretitulo">¡Bienvenida al GlowClub, <span id="codigo-nombre"></span>!</p><h2 id="titulo-codigo">Tu cuenta está lista</h2></div>
+        <button class="btn-icono" data-cerrar="modal-codigo" aria-label="Cerrar"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      </div>
+      <div class="codigo-grande" id="codigo-generado">GLOW-0000</div>
+      <p class="texto-peq texto-sec mt-12 texto-centro">Puedes ingresar con este código o con tu correo, siempre con tu contraseña. Te enviamos un correo de bienvenida.</p>
+      <div class="acciones mt-16 justificar-centro">
+        <button class="btn btn--borde" id="btn-copiar-codigo"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8.5" y="8.5" width="12" height="12" rx="2.5"/><path d="M15.5 8.5V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v7.5a2 2 0 0 0 2 2h2.5"/></svg> Copiar código</button>
+        <a class="btn btn--primario" href="catalogo.html"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg> Ir al catálogo</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: solicitar devolución -->
+  <div class="modal oculto" id="modal-devolucion" role="dialog" aria-modal="true" aria-labelledby="titulo-devolucion">
+    <div class="modal__caja modal__caja--ancha">
+      <div class="modal__cabecera">
+        <div><p class="sobretitulo">Pedido <span id="dev-codigo"></span></p><h2 id="titulo-devolucion">Solicitar devolución</h2></div>
+        <button class="btn-icono" data-cerrar="modal-devolucion" aria-label="Cerrar"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      </div>
+      <form id="form-devolucion" class="form-grid" novalidate>
+        <p class="texto-peq texto-sec">Elige qué productos y cuántas unidades quieres devolver.</p>
+        <div class="lista" id="dev-items"></div>
+        <div class="form-grid form-grid--2">
+          <div class="campo"><label for="dev-motivo">Motivo *</label><select class="select" id="dev-motivo"></select></div>
+          <div class="campo"><label for="dev-comentario">Comentario</label><input class="input" id="dev-comentario" maxlength="500" placeholder="Cuéntanos qué pasó" /></div>
+        </div>
+        <p class="texto-peq texto-sec" id="dev-estimado"></p>
+        <p class="form-error" id="dev-error" role="alert"></p>
+        <div class="acciones">
+          <button class="btn btn--primario" type="submit"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg> Enviar solicitud</button>
+          <button class="btn btn--borde" type="button" data-cerrar="modal-devolucion">Cancelar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: editar perfil, avatar y contraseña -->
+  <div class="modal oculto" id="modal-perfil" role="dialog" aria-modal="true" aria-labelledby="titulo-perfil">
+    <div class="modal__caja modal__caja--ancha">
+      <div class="modal__cabecera">
+        <div><p class="sobretitulo">Personaliza tu perfil</p><h2 id="titulo-perfil">Editar perfil</h2></div>
+        <button class="btn-icono" data-cerrar="modal-perfil" aria-label="Cerrar"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      </div>
+      <form id="form-perfil" class="form-grid">
+        <div class="perfil-editor">
+          <div class="perfil-editor__vista" id="perfil-avatar-vista"></div>
+          <div class="lista">
+            <p class="texto-peq peso-800">Elige un ícono o sube tu foto</p>
+            <div class="avatares" id="avatares-preset" role="radiogroup" aria-label="Avatares prediseñados"></div>
+            <div class="acciones">
+              <label class="btn btn--borde btn--peq" for="perfil-foto"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V9M7 13.5l5-5 5 5M5 4h14"/></svg> Subir foto</label>
+              <input class="sr-only" type="file" id="perfil-foto" accept="image/jpeg,image/png,image/webp,image/gif" />
+              <button class="btn btn--texto btn--peq" type="button" id="btn-quitar-avatar">Quitar</button>
+            </div>
+            <p class="texto-peq texto-sec">JPG, PNG o WEBP · máx. 3 MB.</p>
+          </div>
+        </div>
+        <input type="hidden" name="avatarUrl" id="perfil-avatar-url" />
+        <div class="form-grid form-grid--2">
+          <div class="campo"><label for="perfil-nombre">Nombre *</label><input class="input" id="perfil-nombre" name="nombre" maxlength="100" required /></div>
+          <div class="campo"><label for="perfil-email">Correo</label><input class="input" id="perfil-email" name="email" type="email" maxlength="120" /></div>
+          <div class="campo"><label for="perfil-contacto">Celular</label><input class="input" id="perfil-contacto" name="contacto" maxlength="100" /></div>
+        </div>
+        <p class="form-error" id="perfil-error"></p>
+        <div class="acciones">
+          <button class="btn btn--primario" type="submit">Guardar perfil</button>
+          <button class="btn btn--borde" type="button" data-cerrar="modal-perfil">Cancelar</button>
+        </div>
+      </form>
+      <form id="form-clave" class="form-grid caja-clave" novalidate>
+        <h3 class="hoja__sub"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/></svg> Cambiar contraseña</h3>
+        <div class="form-grid form-grid--3">
+          <div class="campo"><label for="clave-actual">Actual</label><input class="input" id="clave-actual" type="password" autocomplete="current-password" /></div>
+          <div class="campo"><label for="clave-nueva">Nueva</label><input class="input" id="clave-nueva" type="password" autocomplete="new-password" /></div>
+          <div class="campo"><label for="clave-nueva2">Repetir nueva</label><input class="input" id="clave-nueva2" type="password" autocomplete="new-password" /></div>
+        </div>
+        <p class="form-error" id="clave-error" role="alert"></p>
+        <div class="acciones"><button class="btn btn--borde" type="submit">Actualizar contraseña</button></div>
+      </form>
+    </div>
+  </div>
+
+  <nav class="bottom-nav" aria-label="Navegación principal">
+    <a class="nav-item" data-nav="inicio" href="index.html"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg><span>Inicio</span></a>
+    <a class="nav-item" data-nav="catalogo" href="catalogo.html"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg><span>Catálogo</span></a>
+    <button class="nav-central" id="btn-notif" type="button" aria-label="Notificaciones" aria-expanded="false" aria-controls="panel-notif">
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8.5a6 6 0 0 1 12 0c0 6.5 2.5 8.5 2.5 8.5h-17S6 15 6 8.5"/><path d="M10.2 20.5a2 2 0 0 0 3.6 0"/></svg>
+      <span class="nav-central__badge js-badge-notif oculto">0</span>
+    </button>
+    <button class="nav-item" id="btn-carrito" type="button" aria-label="Abrir carrito" aria-controls="panel-carrito">
+      <span class="nav-item__icono"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.1 11.1a2 2 0 0 1-2 1.9H8.1a2 2 0 0 1-2-1.9z"/><path d="M9 10V6.5a3 3 0 0 1 6 0V10"/></svg><span class="nav-item__badge js-badge-carrito oculto">0</span></span><span>Carrito</span>
+    </button>
+    <a class="nav-item" data-nav="cliente" href="cliente.html"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>Mi cuenta</span></a>
+  </nav>
+
+  <!-- ===== Panel de notificaciones (botón central) ===== -->
+  <div class="capa oculto" id="panel-notif" role="dialog" aria-modal="true" aria-labelledby="notif-titulo">
+    <div class="hoja hoja--centro">
+      <div class="hoja__cabecera">
+        <div><p class="sobretitulo">Tu rincón GlowLab</p><h2 id="notif-titulo">Notificaciones</h2></div>
+        <button class="btn-icono" type="button" data-cerrar-capa aria-label="Cerrar"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      </div>
+      <div class="hoja__cuerpo">
+        <div id="notif-pedidos"></div>
+        <h3 class="hoja__sub"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12.2V4.5a1 1 0 0 1 1-1h7.7l8.8 8.8-8.7 8.7z"/><circle cx="8" cy="8" r="1.5"/></svg> Ofertas y avisos</h3>
+        <div class="lista" id="notif-ofertas"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Carrito (cajón lateral / hoja inferior) ===== -->
+  <div class="capa oculto" id="panel-carrito" role="dialog" aria-modal="true" aria-labelledby="carrito-titulo">
+    <aside class="hoja hoja--lateral">
+      <div class="hoja__cabecera">
+        <div><p class="sobretitulo"><span id="carrito-contador">0</span> artículos</p><h2 id="carrito-titulo">Tu carrito</h2></div>
+        <button class="btn-icono" type="button" data-cerrar-capa aria-label="Cerrar carrito"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      </div>
+      <div class="hoja__cuerpo">
+        <div id="carrito-lista"></div>
+        <div id="carrito-sesion"></div>
+        <div class="resumen" id="carrito-resumen"></div>
+        <p class="texto-peq texto-sec" id="carrito-ayuda"></p>
+      </div>
+      <div class="hoja__pie">
+        <button class="btn btn--primario btn--bloque btn--grande" id="btn-checkout" disabled><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/></svg> Continuar al pago</button>
+        <button class="btn btn--texto btn--bloque" id="btn-vaciar">Vaciar carrito</button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- ===== Checkout: entrega, forma de pago y confirmación ===== -->
+  <div class="modal oculto" id="modal-checkout" role="dialog" aria-modal="true" aria-labelledby="checkout-titulo" data-fijo>
+    <div class="modal__caja modal__caja--ancha">
+      <div class="modal__cabecera">
+        <div><p class="sobretitulo">Pago seguro</p><h2 id="checkout-titulo">Finalizar compra</h2></div>
+        <button class="btn-icono" type="button" data-cerrar="modal-checkout" aria-label="Cerrar"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      </div>
+      <ol class="pasos" id="checkout-pasos">
+        <li class="activo" data-paso="1"><span>1</span>Cliente</li>
+        <li data-paso="2"><span>2</span>Entrega</li>
+        <li data-paso="3"><span>3</span>Pago</li>
+        <li data-paso="4"><span>4</span>Confirmar</li>
+      </ol>
+      <form id="form-checkout" novalidate>
+        <fieldset class="paso" data-paso="1">
+          <legend class="sr-only">¿Cómo quieres comprar?</legend>
+          <div id="checkout-cliente"></div>
+        </fieldset>
+
+        <fieldset class="paso oculto" data-paso="2">
+          <legend class="sr-only">Entrega</legend>
+          <div class="opciones opciones--2" role="radiogroup" aria-label="Tipo de entrega">
+            <label class="opcion"><input type="radio" name="tipoEntrega" value="DOMICILIO" checked />
+              <span class="opcion__icono"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6.5h11v9.5H3z"/><path d="M14 9.5h4l3 3.5v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg></span><span class="opcion__texto"><strong>Envío a domicilio</strong><small>Te lo llevamos a casa</small></span></label>
+            <label class="opcion"><input type="radio" name="tipoEntrega" value="RECOGER" />
+              <span class="opcion__icono"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9 5.5 4h13L20 9"/><path d="M4 9a2.7 2.7 0 0 0 5.3 0 2.7 2.7 0 0 0 5.4 0A2.7 2.7 0 0 0 20 9"/><path d="M5 11.5V20h14v-8.5"/><path d="M10 20v-5h4v5"/></svg></span><span class="opcion__texto"><strong>Recoger en tienda</strong><small id="checkout-tienda">GlowLab Studio</small></span></label>
+          </div>
+          <div class="form-grid form-grid--2" id="campos-domicilio">
+            <div class="campo campo--ancho"><label for="co-direccion">Dirección *</label><input class="input" id="co-direccion" name="direccion" maxlength="150" placeholder="Calle 45 #12-30, apto 501" autocomplete="street-address" /></div>
+            <div class="campo"><label for="co-ciudad">Ciudad *</label><input class="input" id="co-ciudad" name="ciudad" maxlength="60" placeholder="Bogotá" autocomplete="address-level2" /></div>
+          </div>
+          <div class="form-grid form-grid--2">
+            <div class="campo"><label for="co-telefono">Teléfono de contacto *</label><input class="input" id="co-telefono" name="telefono" inputmode="tel" maxlength="20" placeholder="300 123 4567" autocomplete="tel" /></div>
+            <div class="campo"><label for="co-notas">Indicaciones (opcional)</label><input class="input" id="co-notas" name="notas" maxlength="255" placeholder="Portería, horario..." /></div>
+          </div>
+        </fieldset>
+
+        <fieldset class="paso oculto" data-paso="3">
+          <legend class="sr-only">Forma de pago</legend>
+          <div class="opciones opciones--3" id="metodos-pago" role="radiogroup" aria-label="Forma de pago"></div>
+          <div class="pago-extra oculto" data-extra="NEQUI DAVIPLATA">
+            <div class="campo"><label for="co-celular">Celular de la billetera *</label><input class="input" id="co-celular" name="telefonoPago" inputmode="numeric" maxlength="14" placeholder="300 123 4567" /></div>
+            <p class="texto-peq texto-sec">Te llegará una notificación para aprobar el pago (simulado).</p>
+          </div>
+          <div class="pago-extra oculto" data-extra="PSE">
+            <div class="campo"><label for="co-banco">Banco *</label><select class="select" id="co-banco" name="banco"><option value="">Elige tu banco</option></select></div>
+          </div>
+          <div class="pago-extra oculto" data-extra="TARJETA">
+            <p class="aviso-seguro"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/></svg> Al confirmar serás dirigida a la pasarela de pago segura. GlowLab nunca guarda los datos de tu tarjeta. <em>(En este proyecto el pago es simulado.)</em></p>
+          </div>
+          <div class="pago-extra oculto" data-extra="CONTRA_ENTREGA PAGO_TIENDA">
+            <p class="aviso-seguro"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.8"/><path d="M6 10v4M18 10v4"/></svg> Pagas cuando recibas o recojas tu pedido. Tu pedido queda reservado.</p>
+          </div>
+        </fieldset>
+
+        <fieldset class="paso oculto" data-paso="4">
+          <legend class="sr-only">Confirmar</legend>
+          <div id="checkout-resumen"></div>
+        </fieldset>
+
+        <p class="form-error" id="checkout-error" role="alert"></p>
+        <div class="acciones acciones--fin">
+          <button class="btn btn--borde" type="button" id="btn-paso-atras"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg> Atrás</button>
+          <button class="btn btn--primario" type="button" id="btn-paso-siguiente">Siguiente <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+          <button class="btn btn--primario oculto" type="submit" id="btn-pagar"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/></svg> Confirmar y pagar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===== Compra confirmada + seguimiento ===== -->
+  <div class="modal oculto" id="modal-compra" role="dialog" aria-modal="true" aria-labelledby="titulo-compra" data-fijo>
+    <div class="modal__caja modal__caja--ancha">
+      <div class="modal__cabecera">
+        <div><p class="sobretitulo">¡Gracias por tu compra!</p><h2 id="titulo-compra">Pedido confirmado</h2></div>
+        <button class="btn-icono" type="button" data-cerrar="modal-compra" aria-label="Cerrar"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      </div>
+      <div id="compra-detalle"></div>
+      <div class="acciones mt-18">
+        <button class="btn btn--girasol" type="button" id="btn-descargar-comprobante"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg> Comprobante .txt</button>
+        <a class="btn btn--borde" id="btn-ver-pedidos" href="cliente.html#pedidos"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 3.5 7.5v9L12 21l8.5-4.5v-9z"/><path d="M3.5 7.5 12 12l8.5-4.5M12 12v9M7.8 5.2l8.4 4.6"/></svg> Ver mis pedidos</a>
+        <button class="btn btn--texto" type="button" data-cerrar="modal-compra">Seguir comprando</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Ficha del producto: frase, beneficios y modo de uso ===== -->
+  <div class="modal oculto" id="modal-info" role="dialog" aria-modal="true" aria-labelledby="info-nombre">
+    <div class="modal__caja modal__caja--ancha modal__caja--info" id="info-contenido"></div>
+  </div>
+
+  <div id="toast-zona" aria-live="polite"></div>
+  <script src="js/app.js"></script>
+  <script src="js/cliente.js"></script>
+</body>
+</html>

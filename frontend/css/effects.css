@@ -1,0 +1,585 @@
+/* =====================================================================
+   GlowLab · effects.css  (v3)
+   Animaciones (@keyframes), efectos de luz, girasoles, hover y transiciones.
+   ===================================================================== */
+
+/* ---------- Transiciones base ---------- */
+.btn,
+.btn-circulo,
+.btn-icono,
+.btn-admin,
+.chip,
+.chip-cliente,
+.tab,
+.categoria,
+.producto,
+.swatch,
+.nav-item,
+.nav-central,
+.kit__pieza,
+.aviso,
+.alerta-item,
+.notif__item,
+.opcion,
+.pedido,
+.avatar--opcion,
+.selector-iconos__opcion span,
+.seccion__link {
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, background-color 0.25s ease,
+    color 0.25s ease, border-color 0.25s ease, opacity 0.25s ease;
+}
+
+.progreso__barra {
+  transition: width 1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.producto__img,
+.producto__girasol {
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.5s ease;
+}
+
+/* ---------- Hover (solo dispositivos con puntero) ---------- */
+@media (hover: hover) {
+  .btn:hover:not(:disabled) { transform: translateY(-2px); box-shadow: var(--sombra-s); }
+  .btn--primario:hover:not(:disabled) { background: var(--naranja); color: #fff; }
+  .btn--girasol:hover:not(:disabled) { filter: brightness(1.05); }
+  .btn--hoja:hover:not(:disabled) { background: #3B5E21; }
+  .btn--borde:hover:not(:disabled) { border-color: var(--naranja); color: var(--naranja); }
+  .btn--texto:hover:not(:disabled) { color: var(--espresso); box-shadow: none; background: rgba(255, 241, 201, 0.7); }
+  .btn--peligro:hover:not(:disabled) { background: #8F3320; }
+  .btn-circulo:hover { background: var(--naranja); color: #fff; transform: rotate(90deg); }
+  .btn-icono:hover { border-color: var(--ambar); background: var(--crema-suave); }
+  .btn-admin:hover { background: var(--naranja); color: #fff; }
+  .chip-cliente:hover { border-color: var(--ambar); box-shadow: var(--sombra-s); }
+  .chip:hover:not(.activo) { border-color: var(--ambar); color: var(--naranja); }
+  .tab:hover:not(.activo) { color: var(--naranja); }
+
+  .categoria:hover { transform: translateY(-4px); box-shadow: var(--sombra-s); border-color: var(--borde-fuerte); }
+  .categoria:hover .categoria__icono { background: linear-gradient(135deg, var(--amarillo), var(--ambar)); color: var(--espresso); }
+
+  .producto:hover { transform: translateY(-6px); box-shadow: 0 26px 46px -24px rgba(59, 35, 20, 0.45); border-color: var(--borde-fuerte); }
+  .producto:hover .producto__img { transform: scale(1.06); }
+  .producto:hover .producto__girasol { transform: scale(1.4) rotate(25deg); opacity: 0.8; }
+  .producto:hover .producto__gota { animation: balanceo 1.4s ease-in-out infinite; }
+
+  .swatch:hover { transform: scale(1.15); }
+  .nav-item:hover { color: var(--naranja); }
+  .nav-central:hover { transform: translateY(-3px) scale(1.05); }
+  .kit__pieza:hover { transform: translateX(4px); background: #fff; }
+  .aviso:hover, .alerta-item:hover, .notif__item:hover { box-shadow: var(--sombra-s); }
+  .notif__item:hover { transform: translateX(3px); }
+  .opcion:hover { border-color: var(--borde-fuerte); transform: translateY(-2px); }
+  .pedido:hover { box-shadow: var(--sombra-s); }
+  .avatar--opcion:hover { transform: scale(1.08); }
+  .selector-iconos__opcion span:hover { border-color: var(--ambar); transform: translateY(-2px); }
+  .seccion__link:hover { color: var(--espresso); }
+}
+
+/* ---------- Keyframes ---------- */
+@keyframes aparecer {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes aparecerEscala {
+  from { opacity: 0; transform: scale(0.94) translateY(10px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes cascadaEntrada {
+  from { opacity: 0; transform: translateY(28px) scale(0.97); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes subirHoja {
+  from { transform: translateY(100%); }
+  to   { transform: translateY(0); }
+}
+
+@keyframes entrarLateral {
+  from { transform: translateX(100%); }
+  to   { transform: translateX(0); }
+}
+
+@keyframes girar { to { transform: rotate(360deg); } }
+
+@keyframes brillo {
+  0%   { transform: translateX(-120%) skewX(-20deg); }
+  60%, 100% { transform: translateX(260%) skewX(-20deg); }
+}
+
+@keyframes latido {
+  0%, 100% { transform: scale(1); }
+  50%      { transform: scale(1.22); }
+}
+
+@keyframes balanceo {
+  0%, 100% { transform: rotate(-45deg); }
+  50%      { transform: rotate(-35deg) translateY(-4px); }
+}
+
+@keyframes pulsoAlerta {
+  0%   { box-shadow: 0 0 0 0 rgba(255, 200, 55, 0.7); }
+  70%  { box-shadow: 0 0 0 12px rgba(255, 200, 55, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(255, 200, 55, 0); }
+}
+
+@keyframes skeleton {
+  0%   { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes toastEntra {
+  from { opacity: 0; transform: translateY(16px) scale(0.96); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes vaciarBarra {
+  from { transform: scaleX(1); }
+  to   { transform: scaleX(0); }
+}
+
+/* Luz suave que recorre las letras de bienvenida + resplandor */
+@keyframes luzSuave {
+  0%   { background-position: 100% 0; }
+  55%, 100% { background-position: 0% 0; }
+}
+
+@keyframes resplandor {
+  0%, 100% { filter: drop-shadow(0 0 6px rgba(255, 248, 222, 0.35)); }
+  50%      { filter: drop-shadow(0 0 18px rgba(255, 248, 222, 0.9)); }
+}
+
+/* Fondo: luces que se mueven lento, motas que suben, girasoles que giran */
+@keyframes derivaLuz1 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50%      { transform: translate(8vw, 6vh) scale(1.12); }
+}
+
+@keyframes derivaLuz2 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50%      { transform: translate(-10vw, -8vh) scale(0.92); }
+}
+
+@keyframes derivaLuz3 {
+  0%, 100% { transform: translate(0, 0); }
+  50%      { transform: translate(6vw, -10vh); }
+}
+
+@keyframes subirMota {
+  0%   { transform: translate3d(0, 0, 0); opacity: 0; }
+  15%  { opacity: 0.8; }
+  50%  { transform: translate3d(24px, -50vh, 0); }
+  85%  { opacity: 0.6; }
+  100% { transform: translate3d(-16px, -105vh, 0); opacity: 0; }
+}
+
+@keyframes caerPetalo {
+  0%   { transform: translate3d(0, -20px, 0) rotate(var(--r)) scale(var(--s)); opacity: 0; }
+  10%  { opacity: 0.9; }
+  50%  { transform: translate3d(28px, 150px, 0) rotate(calc(var(--r) + 160deg)) scale(var(--s)); }
+  100% { transform: translate3d(-12px, 360px, 0) rotate(calc(var(--r) + 320deg)) scale(var(--s)); opacity: 0; }
+}
+
+@keyframes petaloBurst {
+  0%   { transform: translate(0, 0) rotate(var(--rot)) scale(0.4); opacity: 1; }
+  100% { transform: translate(var(--dx), calc(var(--dy) + 40px)) rotate(calc(var(--rot) + 180deg)) scale(1); opacity: 0; }
+}
+
+@keyframes cambioTono {
+  0%   { opacity: 0; transform: scale(0.92); filter: brightness(1.25); }
+  100% { opacity: 1; transform: scale(1); filter: brightness(1); }
+}
+
+@keyframes cambioTonoGota {
+  0%   { opacity: 0; transform: rotate(-45deg) scale(0.6); }
+  100% { opacity: 1; transform: rotate(-45deg) scale(1); }
+}
+
+@keyframes checkPop {
+  0%   { transform: scale(0); }
+  70%  { transform: scale(1.15); }
+  100% { transform: scale(1); }
+}
+
+/* ---------- Aplicación de animaciones ---------- */
+.animar { animation: aparecer 0.7s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.animar:nth-child(2) { animation-delay: 0.06s; }
+.animar:nth-child(3) { animation-delay: 0.12s; }
+.animar:nth-child(4) { animation-delay: 0.18s; }
+.animar:nth-child(5) { animation-delay: 0.24s; }
+.animar:nth-child(6) { animation-delay: 0.3s; }
+
+/* Productos que caen en cascada uno tras otro */
+.producto--entrada {
+  animation: cascadaEntrada 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(var(--i, 0) * 70ms);
+}
+
+.alerta-item, .aviso, .pedido, .pedido-admin, .notif__item { animation: aparecer 0.45s ease both; }
+.kit__pieza { animation: aparecer 0.5s ease both; }
+
+.modal { animation: aparecer 0.25s ease both; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.modal__caja { animation: aparecerEscala 0.38s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.capa { animation: aparecer 0.2s ease both; -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+.hoja { animation: subirHoja 0.4s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+@media (min-width: 768px) {
+  .hoja { animation-name: entrarLateral; }
+}
+
+.toast { animation: toastEntra 0.3s ease both; transition: opacity 0.3s ease, transform 0.3s ease; }
+.toast--saliendo { opacity: 0; transform: translateY(10px); }
+.toast__barra { animation: vaciarBarra linear forwards; }
+.toast.pausado .toast__barra { animation-play-state: paused; }
+
+.texto-luz { animation: luzSuave 5.5s ease-in-out infinite, resplandor 3.2s ease-in-out infinite; }
+
+.fondo__luz--1 { animation: derivaLuz1 34s ease-in-out infinite; }
+.fondo__luz--2 { animation: derivaLuz2 40s ease-in-out infinite; }
+.fondo__luz--3 { animation: derivaLuz3 46s ease-in-out infinite; }
+.fondo__girasol { animation: girar 120s linear infinite; }
+.fondo__girasol--b { animation-direction: reverse; animation-duration: 150s; }
+.fondo__mota { animation: subirMota var(--d) linear var(--retraso) infinite; }
+
+.petalo { animation: caerPetalo var(--d) linear var(--retraso) infinite; }
+.petalo-burst { animation: petaloBurst 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+
+/* Girasoles que giran lento en logo, banner, kit, productos, perfil y login */
+.marca__logo .girasol__petalos,
+.banner__girasol .girasol__petalos,
+.producto__girasol .girasol__petalos,
+.kit__decor .girasol__petalos,
+.admin-login__girasol .girasol__petalos,
+.perfil__girasol .girasol__petalos,
+.vacio__girasol .girasol__petalos,
+.pie__logo .girasol__petalos {
+  transform-origin: 50% 50%;
+  animation: girar 30s linear infinite;
+}
+
+.banner__girasol--peq .girasol__petalos,
+.kit__decor--abajo .girasol__petalos { animation-direction: reverse; animation-duration: 22s; }
+
+/* Destello que recorre el kit y el banner */
+.kit::after,
+.banner:not(.banner--simple)::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  width: 40%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+  animation: brillo 6s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.cambio-tono .producto__img { animation: cambioTono 0.45s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.cambio-tono .producto__gota { animation: cambioTonoGota 0.45s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+.js-badge-carrito.latido,
+.js-badge-notif.latido { animation: latido 0.45s ease; }
+
+.nav-central__badge:not(.oculto) { animation: pulsoAlerta 2.2s infinite; }
+.pulso { animation: pulsoAlerta 2s infinite; }
+
+.timeline__paso.actual .timeline__punto { animation: pulsoAlerta 2.2s infinite; }
+.compra-exito__check { animation: checkPop 0.5s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+.cargando { animation: skeleton 1.4s ease-in-out infinite; }
+.spinner { animation: girar 0.8s linear infinite; }
+
+/* =====================================================================
+   v3.1 · Partículas, brillos y animaciones de los íconos de categoría
+   ===================================================================== */
+@keyframes particulaVuela {
+  0%   { transform: translate(0, 0) rotate(0deg) scale(0.3); opacity: 0; }
+  15%  { opacity: 1; transform: translate(calc(var(--dx) * 0.2), calc(var(--dy) * 0.2)) rotate(calc(var(--rot) * 0.2)) scale(1.1); }
+  100% { transform: translate(var(--dx), var(--dy)) rotate(var(--rot)) scale(0.5); opacity: 0; }
+}
+
+@keyframes polvoFlota {
+  0%   { transform: translate(0, 0) scale(0.4); opacity: 0; }
+  20%  { opacity: 0.9; }
+  100% { transform: translate(var(--dx), var(--dy)) scale(2.2); opacity: 0; filter: blur(2px); }
+}
+
+@keyframes hojaCae {
+  0%   { transform: translate(0, 0) rotate(0deg) scale(0.4); opacity: 0; }
+  15%  { opacity: 1; transform: translate(calc(var(--dx) * 0.4), calc(var(--dy) * 0.1 - 20px)) rotate(calc(var(--rot) * 0.3)) scale(1); }
+  100% { transform: translate(var(--dx), calc(var(--dy) + 40px)) rotate(var(--rot)) scale(0.8); opacity: 0; }
+}
+
+@keyframes besoVuela {
+  0%   { transform: translate(0, 0) scale(0.2) rotate(-12deg); opacity: 0; }
+  20%  { transform: translate(0, -18px) scale(1.25) rotate(6deg); opacity: 1; }
+  45%  { transform: translate(6px, -40px) scale(1) rotate(-4deg); }
+  100% { transform: translate(-4px, -110px) scale(1.5) rotate(8deg); opacity: 0; }
+}
+
+@keyframes ondaCrece {
+  0%   { transform: scale(0.3); opacity: 1; }
+  100% { transform: scale(5); opacity: 0; }
+}
+
+@keyframes brilloTarjeta {
+  0%   { opacity: 1; background-position: 120% 0; }
+  100% { opacity: 1; background-position: -60% 0; }
+}
+
+@keyframes resplandorTarjeta {
+  0%   { box-shadow: 0 0 0 0 rgba(255, 200, 55, 0.0), var(--sombra); }
+  30%  { box-shadow: 0 0 0 6px rgba(255, 200, 55, 0.45), 0 0 36px 6px rgba(255, 224, 138, 0.7); }
+  100% { box-shadow: 0 0 0 0 rgba(255, 200, 55, 0.0), var(--sombra); }
+}
+
+@keyframes resaltadoPulso {
+  0%, 100% { outline-color: var(--amarillo); box-shadow: 0 0 0 0 rgba(255, 200, 55, 0.6); }
+  50%      { outline-color: var(--ambar); box-shadow: 0 0 0 14px rgba(255, 200, 55, 0); }
+}
+
+.particula { animation: particulaVuela var(--dur) cubic-bezier(0.22, 1, 0.36, 1) var(--retraso) both; }
+.particula--polvo,
+.particula--niebla { animation-name: polvoFlota; animation-timing-function: ease-out; }
+.particula--hoja { animation-name: hojaCae; animation-timing-function: ease-in-out; }
+.particula-beso { animation: besoVuela 1.4s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.onda { animation: ondaCrece 1s ease-out both; }
+
+.producto--brillo::after { animation: brilloTarjeta 0.85s ease-out; }
+.producto--brillo { animation: resplandorTarjeta 0.9s ease-out; }
+.producto--brillo .producto__girasol { transform: scale(1.5) rotate(60deg); opacity: 0.9; }
+
+.resaltado { animation: resaltadoPulso 1.1s ease-in-out 3; }
+.oferta-destacada { animation: aparecerEscala 0.6s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+/* ---------- Animaciones por ícono ---------- */
+/* Labial: la barra sube girando; al oprimir hace "muac" (se infla) */
+@keyframes labSube   { 0% { transform: translateY(0) rotate(0); } 60% { transform: translateY(-3px) rotate(-6deg); } 100% { transform: translateY(-2.4px) rotate(0); } }
+@keyframes labBeso   { 0%, 100% { transform: translateY(-2.4px) scale(1); } 30% { transform: translateY(-3px) scale(1.25, 0.8); } 60% { transform: translateY(-4px) scale(0.9, 1.15); } }
+/* Ojo: parpadeo con pestañas largas que bajan */
+@keyframes ojoParpadeo   { 0%, 40%, 100% { transform: scaleY(1); } 50%, 60% { transform: scaleY(0.08); } }
+@keyframes pestanasParpadeo { 0%, 40%, 100% { transform: translateY(0) scaleY(1); } 50%, 60% { transform: translateY(5px) scaleY(-0.85); } }
+@keyframes ojoDoble   { 0%, 20%, 45%, 100% { transform: scaleY(1); } 10%, 32% { transform: scaleY(0.08); } }
+@keyframes pestDoble  { 0%, 20%, 45%, 100% { transform: translateY(0) scaleY(1); } 10%, 32% { transform: translateY(5px) scaleY(-0.85); } }
+@keyframes pestAleteo { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-4deg) scaleY(1.12); } 75% { transform: rotate(4deg) scaleY(1.12); } }
+/* Brocha: barrido de rubor de lado a lado */
+@keyframes broBarrido { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-16deg); } 75% { transform: rotate(10deg); } }
+/* Gota: rebote gelatinoso */
+@keyframes gotaRebote { 0%, 100% { transform: scale(1); } 30% { transform: scale(1.15, 0.85); } 55% { transform: scale(0.9, 1.12) translateY(-2px); } 75% { transform: scale(1.04, 0.96); } }
+/* Esmalte: se abre la tapa y el frasco se inclina */
+@keyframes esmTapa   { 0%, 100% { transform: translateY(0) rotate(0); } 40%, 70% { transform: translateY(-3px) rotate(-12deg); } }
+@keyframes esmFrasco { 0%, 100% { transform: rotate(0); } 40%, 70% { transform: rotate(8deg); } }
+/* Perfume: balanceo y "pssst" (la tapa se presiona) */
+@keyframes perVaiven { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-7deg); } 75% { transform: rotate(7deg); } }
+@keyframes perPresion { 0%, 100% { transform: translateY(0); } 30%, 50% { transform: translateY(1.6px); } }
+/* Pincel: pinta una pincelada */
+@keyframes pinPinta { 0%, 100% { transform: rotate(0) translate(0, 0); } 30% { transform: rotate(-12deg) translate(-1px, 1px); } 65% { transform: rotate(8deg) translate(1px, 0); } }
+/* Espejo: destello que cruza el cristal */
+@keyframes espDestello { 0% { stroke-dashoffset: 6; opacity: 0; } 30% { opacity: 1; } 100% { stroke-dashoffset: -6; opacity: 0; } }
+@keyframes espGiro { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-6deg); } }
+/* Estrella: gira y brilla */
+@keyframes estGiro { 0% { transform: rotate(0) scale(1); } 50% { transform: rotate(180deg) scale(1.15); } 100% { transform: rotate(360deg) scale(1); } }
+/* Corazón: latido */
+@keyframes corLatido { 0%, 100% { transform: scale(1); } 15% { transform: scale(1.22); } 30% { transform: scale(0.95); } 45% { transform: scale(1.15); } 60% { transform: scale(1); } }
+/* Hoja: se mece con el viento */
+@keyframes hojaMece { 0%, 100% { transform: rotate(0); } 30% { transform: rotate(-10deg); } 70% { transform: rotate(7deg); } }
+/* Sol y girasol: rayos/pétalos que giran */
+@keyframes rayosGiran { to { transform: rotate(180deg); } }
+@keyframes rayosPulso { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.25) rotate(45deg); } }
+
+/* Al pasar el mouse por la categoría o el chip */
+@media (hover: hover) {
+  .categoria:hover .cat-ico--labial .lab-barra,
+  .chip:hover .cat-ico--labial .lab-barra { animation: labSube 0.5s ease forwards; }
+  .categoria:hover .cat-ico--ojo .ojo-globo,
+  .chip:hover .cat-ico--ojo .ojo-globo { animation: ojoParpadeo 1.6s ease-in-out infinite; }
+  .categoria:hover .cat-ico--ojo .ojo-pestanas,
+  .chip:hover .cat-ico--ojo .ojo-pestanas { animation: pestanasParpadeo 1.6s ease-in-out infinite; }
+  .categoria:hover .cat-ico--brocha .bro-todo,
+  .chip:hover .cat-ico--brocha .bro-todo { animation: broBarrido 0.9s ease-in-out infinite; }
+  .categoria:hover .cat-ico--gota .gota-todo,
+  .chip:hover .cat-ico--gota .gota-todo { animation: gotaRebote 0.9s ease-in-out infinite; }
+  .categoria:hover .cat-ico--esmalte .esm-tapa,
+  .chip:hover .cat-ico--esmalte .esm-tapa { animation: esmTapa 1.2s ease-in-out infinite; }
+  .categoria:hover .cat-ico--esmalte .esm-frasco,
+  .chip:hover .cat-ico--esmalte .esm-frasco { animation: esmFrasco 1.2s ease-in-out infinite; }
+  .categoria:hover .cat-ico--perfume .per-frasco,
+  .categoria:hover .cat-ico--perfume .per-tapa,
+  .chip:hover .cat-ico--perfume .per-frasco,
+  .chip:hover .cat-ico--perfume .per-tapa { animation: perVaiven 1.1s ease-in-out infinite; }
+  .categoria:hover .cat-ico--pincel .pin-todo,
+  .chip:hover .cat-ico--pincel .pin-todo { animation: pinPinta 0.9s ease-in-out infinite; }
+  .categoria:hover .cat-ico--espejo .esp-brillo,
+  .chip:hover .cat-ico--espejo .esp-brillo { animation: espDestello 1.1s ease-in-out infinite; }
+  .categoria:hover .cat-ico--espejo .esp-todo,
+  .chip:hover .cat-ico--espejo .esp-todo { animation: espGiro 1.1s ease-in-out infinite; }
+  .categoria:hover .cat-ico--estrella .est-todo,
+  .chip:hover .cat-ico--estrella .est-todo { animation: estGiro 1.6s ease-in-out infinite; }
+  .categoria:hover .cat-ico--corazon .cor-todo,
+  .chip:hover .cat-ico--corazon .cor-todo { animation: corLatido 1s ease-in-out infinite; }
+  .categoria:hover .cat-ico--hoja .hoja-todo,
+  .chip:hover .cat-ico--hoja .hoja-todo { animation: hojaMece 1.4s ease-in-out infinite; }
+  .categoria:hover .cat-ico--sol .sol-rayos,
+  .chip:hover .cat-ico--sol .sol-rayos,
+  .categoria:hover .cat-ico--girasol .gir-petalos,
+  .chip:hover .cat-ico--girasol .gir-petalos { animation: rayosGiran 2.4s linear infinite; }
+}
+
+/* Al oprimir (clase .activar, también funciona en celulares) */
+.cat-ico--labial.activar .lab-barra { animation: labBeso 0.6s ease both; }
+.cat-ico--ojo.activar .ojo-globo { animation: ojoDoble 0.9s ease-in-out both; }
+.cat-ico--ojo.activar .ojo-pestanas { animation: pestDoble 0.9s ease-in-out both, pestAleteo 0.3s ease-in-out 0.9s 2; }
+.cat-ico--brocha.activar .bro-todo { animation: broBarrido 0.45s ease-in-out 2; }
+.cat-ico--gota.activar .gota-todo { animation: gotaRebote 0.6s ease-in-out both; }
+.cat-ico--esmalte.activar .esm-tapa { animation: esmTapa 0.8s ease-in-out both; }
+.cat-ico--esmalte.activar .esm-frasco { animation: esmFrasco 0.8s ease-in-out both; }
+.cat-ico--perfume.activar .per-tapa { animation: perPresion 0.5s ease-in-out 2; }
+.cat-ico--perfume.activar .per-frasco { animation: perVaiven 0.5s ease-in-out 2; }
+.cat-ico--pincel.activar .pin-todo { animation: pinPinta 0.5s ease-in-out 2; }
+.cat-ico--espejo.activar .esp-brillo { animation: espDestello 0.7s ease-in-out both; }
+.cat-ico--estrella.activar .est-todo { animation: estGiro 0.7s ease-in-out both; }
+.cat-ico--corazon.activar .cor-todo { animation: corLatido 0.7s ease-in-out both; }
+.cat-ico--hoja.activar .hoja-todo { animation: hojaMece 0.6s ease-in-out 2; }
+.cat-ico--sol.activar .sol-rayos,
+.cat-ico--girasol.activar .gir-petalos { animation: rayosPulso 0.7s ease-in-out both; }
+
+/* La baldosa de la categoría también rebota al oprimirla */
+.categoria:active { transform: scale(0.95); }
+.chip:active { transform: scale(0.95); }
+
+/* ---------- v3.2 · Movimiento ligero de la pintura de fondo ---------- */
+@keyframes respirarPintura {
+  0%   { transform: scale(1.02) translate(0, 0) rotate(0deg); }
+  33%  { transform: scale(1.07) translate(-1.2%, 0.8%) rotate(0.4deg); }
+  66%  { transform: scale(1.05) translate(1%, -0.6%) rotate(-0.3deg); }
+  100% { transform: scale(1.02) translate(0, 0) rotate(0deg); }
+}
+
+@keyframes veloLuz {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.88; }
+}
+
+.fondo__imagen::after { animation: respirarPintura 48s ease-in-out infinite; }
+.fondo__velo { animation: veloLuz 14s ease-in-out infinite; }
+
+/* ---------- v3.3 · Animaciones de la pantalla de bienvenida ---------- */
+@keyframes florAbre {
+  0%   { transform: scale(0.2) rotate(-120deg); opacity: 0; }
+  60%  { transform: scale(1.08) rotate(10deg); opacity: 1; }
+  100% { transform: scale(1) rotate(0deg); }
+}
+
+@keyframes haloLate {
+  0%, 100% { transform: scale(0.92); opacity: 0.75; }
+  50%      { transform: scale(1.08); opacity: 1; }
+}
+
+@keyframes letraEntra {
+  0%   { transform: translateY(40px) rotate(-8deg); opacity: 0; filter: blur(6px); }
+  100% { transform: translateY(0) rotate(0); opacity: 1; filter: blur(0); }
+}
+
+@keyframes letraBrilla {
+  0%, 100% { text-shadow: 0 0 0 rgba(255, 236, 170, 0); }
+  50%      { text-shadow: 0 0 22px rgba(255, 236, 170, 0.95), 0 0 2px rgba(255, 255, 255, 0.9); }
+}
+
+@keyframes flotarLogo {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-8px); }
+}
+
+@keyframes tocaPulso {
+  0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 200, 55, 0.6); }
+  50%      { transform: scale(1.04); box-shadow: 0 0 0 12px rgba(255, 200, 55, 0); }
+}
+
+.bienvenida__flor { animation: flotarLogo 4s ease-in-out 1.4s infinite; }
+.bienvenida__girasol { animation: florAbre 1.3s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.bienvenida__girasol .girasol__petalos { transform-origin: 50% 50%; animation: girar 22s linear infinite; }
+.bienvenida__halo { animation: haloLate 3s ease-in-out infinite; }
+@keyframes soloAparecer { from { opacity: 0; } to { opacity: 1; } }
+.bienvenida__orbita { animation: girar 9s linear infinite, soloAparecer 0.8s ease 1.1s both; }
+.bienvenida__nombre .letra {
+  animation: letraEntra 0.7s cubic-bezier(0.22, 1, 0.36, 1) both, letraBrilla 3s ease-in-out infinite;
+  animation-delay: calc(0.6s + var(--i) * 0.08s), calc(1.8s + var(--i) * 0.15s);
+}
+.bienvenida__lema { animation: aparecer 0.8s ease 1.3s both; }
+.bienvenida__toca { animation: aparecer 0.8s ease 1.6s both, tocaPulso 2.2s ease-in-out 2.4s infinite; }
+
+@media (hover: hover) {
+  .bienvenida__logo:hover .bienvenida__girasol { filter: drop-shadow(0 22px 40px rgba(217, 119, 6, 0.6)) brightness(1.05); }
+  .bienvenida__logo:hover .bienvenida__halo { animation-duration: 1.4s; }
+  .bienvenida__logo:hover .bienvenida__girasol .girasol__petalos { animation-duration: 6s; }
+}
+
+/* Mientras está la bienvenida, las secciones esperan para animarse al abrir la página */
+body.con-bienvenida .animar,
+body.con-bienvenida .producto--entrada { animation-play-state: paused; }
+
+/* Respeta a quien prefiere menos movimiento */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .fondo__mota, .petalo { display: none; }
+}
+
+/* =====================================================================
+   v4 · Efectos: cinta del producto, ficha, beneficios y girasoles detallados
+   ===================================================================== */
+@media (prefers-reduced-motion: no-preference) {
+  /* Brillo que recorre la cinta del producto */
+  .producto__frase::after { animation: brilloCinta 5.5s ease-in-out infinite; animation-delay: calc(var(--i, 0) * 0.35s); }
+  .producto__frase:hover::after { animation-duration: 1.4s; }
+  .producto__frase-ico .ico { animation: titilar 2.6s ease-in-out infinite; }
+  .producto__frase:hover { background: linear-gradient(100deg, color-mix(in srgb, var(--tono, #FFC837) 24%, #FFF1C9), #FFE9A8); }
+
+  .badge-exclusivo { animation: brilloExclusivo 3.2s ease-in-out infinite; }
+  .info__frase::before {
+    content: "";
+    position: absolute;
+    inset: -40% auto -40% -30%;
+    width: 30%;
+    background: linear-gradient(100deg, transparent, rgba(255, 233, 168, 0.35), transparent);
+    transform: skewX(-20deg);
+    animation: brilloCinta 4.5s ease-in-out infinite;
+  }
+  .info__beneficios li, .info__pasos li { animation: aparecerLado 0.5s cubic-bezier(0.22, 1, 0.36, 1) both; }
+  .info__beneficios li:nth-child(2), .info__pasos li:nth-child(2) { animation-delay: 0.08s; }
+  .info__beneficios li:nth-child(3), .info__pasos li:nth-child(3) { animation-delay: 0.16s; }
+  .info__beneficios li:nth-child(4), .info__pasos li:nth-child(4) { animation-delay: 0.24s; }
+  .info__beneficios li:nth-child(n + 5), .info__pasos li:nth-child(n + 5) { animation-delay: 0.32s; }
+  .info__girasol .girasol__petalos { transform-origin: 50% 50%; animation: girar 30s linear infinite; }
+
+  .beneficios__titulo .ico { animation: girar 14s linear infinite; }
+  .beneficios li { animation: aparecerLado 0.5s cubic-bezier(0.22, 1, 0.36, 1) both; }
+  .beneficios li:nth-child(2) { animation-delay: 0.1s; }
+  .beneficios li:nth-child(3) { animation-delay: 0.2s; }
+  .beneficios li:nth-child(n + 4) { animation-delay: 0.3s; }
+
+  .pestana.activa .ico { animation: titilar 2.4s ease-in-out infinite; }
+  .buzon__girasol .girasol__petalos { transform-origin: 50% 50%; animation: girar 40s linear infinite; }
+
+  /* Girasoles detallados: la capa de atrás "respira" y las semillas brillan suave */
+  .girasol__capa-atras { transform-origin: 32px 32px; transform-box: view-box; animation: respirarPetalos 5s ease-in-out infinite; }
+  .girasol__centro { transform-origin: 32px 32px; transform-box: view-box; animation: brilloCentro 4s ease-in-out infinite; }
+}
+
+@keyframes brilloCinta { 0%, 55% { left: -40%; } 85%, 100% { left: 120%; } }
+@keyframes titilar { 0%, 100% { transform: scale(1) rotate(0); opacity: 1; } 50% { transform: scale(1.18) rotate(18deg); opacity: 0.85; } }
+@keyframes brilloExclusivo {
+  0%, 100% { box-shadow: 0 6px 14px -6px rgba(59, 35, 20, 0.7), 0 0 0 0 rgba(255, 200, 55, 0); }
+  50% { box-shadow: 0 6px 14px -6px rgba(59, 35, 20, 0.7), 0 0 0 5px rgba(255, 200, 55, 0.25); }
+}
+@keyframes aparecerLado { from { opacity: 0; transform: translateX(-10px); } to { opacity: 1; transform: none; } }
+@keyframes respirarPetalos { 0%, 100% { transform: scale(1) rotate(0); } 50% { transform: scale(1.045) rotate(3deg); } }
+@keyframes brilloCentro { 0%, 100% { filter: brightness(1); } 50% { filter: brightness(1.18); } }

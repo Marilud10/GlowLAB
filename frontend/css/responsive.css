@@ -1,0 +1,157 @@
+/* =====================================================================
+   GlowLab · css/responsive.css
+   Adaptación a pantallas para todo el proyecto (móvil, tablet y escritorio).
+   Todas las @media de tamaño de pantalla están aquí.
+   ===================================================================== */
+
+/* =====================================================================
+   RESPONSIVE
+   ===================================================================== */
+
+/* Celulares pequeños (≤ 380px) */
+
+@media (max-width: 380px) {
+  body { font-size: 14px; }
+  .marca__nombre { font-size: 1.2rem; }
+  .marca__logo { width: 32px; height: 32px; }
+  .chip-cliente { padding: 0 10px; }
+  .categoria__icono { width: 42px; height: 42px; border-radius: 14px; }
+  .categoria__icono .ico { width: 22px; height: 22px; }
+  .categoria__nombre { font-size: 0.72rem; }
+  .kit { padding: 20px; }
+  .kit__precio { font-size: 1.8rem; }
+  .nav-item { font-size: 0.6rem; }
+  .timeline__texto { font-size: 0.64rem; }
+  .timeline__punto { width: 36px; height: 36px; }
+  .timeline::before, .timeline::after { top: 16px; }
+}
+
+/* Celulares grandes */
+
+@media (min-width: 480px) {
+  .btn-admin span { display: inline; }
+  .perfil__stats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .opciones--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* Pantallas medianas: cascada en 2 columnas */
+
+@media (min-width: 560px) {
+  .cascada { columns: 2; }
+  .form-grid--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .opciones--3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pedido__thumbs { display: flex; }
+  .filtros__selects { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .filtros__selects .select:last-child { grid-column: auto; }
+}
+
+/* Tablet */
+
+@media (min-width: 768px) {
+  body { font-size: 15.5px; }
+  .contenedor { padding: 18px 24px 0; }
+  .topbar__contenido { padding: 0 24px; }
+  .marca__logo { width: 42px; height: 42px; }
+  .seccion { margin-top: 38px; }
+  .categorias { grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 14px; }
+  .categoria { padding: 20px 8px 16px; }
+  .categoria__icono { width: 60px; height: 60px; border-radius: 20px; }
+  .categoria__icono .ico { width: 30px; height: 30px; }
+  .categoria__nombre { font-size: 0.88rem; }
+  .banner { padding: 38px 40px; min-height: 280px; }
+  .banner--con-imagen { grid-template-columns: minmax(0, 1fr) 240px; }
+  .banner__imagen { width: 100%; }
+  .kit { padding: 30px; }
+  .kit__piezas { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .kit__pieza { flex-direction: column; align-items: flex-start; }
+  .kit__pieza-info { width: 100%; }
+  .stats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .form-grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .barra-filtros { grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
+  .form-producto { grid-template-columns: 270px minmax(0, 1fr); }
+  .perfil { grid-template-columns: auto minmax(0, 1fr) auto; justify-items: start; text-align: left; padding: 32px; align-items: center; }
+  .perfil__chips { justify-content: flex-start; }
+  .perfil__stats { grid-column: 1 / -1; }
+  .perfil-editor { grid-template-columns: auto minmax(0, 1fr); justify-items: start; align-items: center; }
+  .modal { padding: 24px; }
+  .modal__caja { padding: 28px; }
+  .checkout-resumen { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .checkout-resumen__bloque:last-child { grid-column: 1 / -1; }
+  .opciones--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .pedido-admin__datos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .nav-item { font-size: 0.72rem; }
+  .capa { align-items: stretch; justify-content: flex-end; }
+  .hoja { border-radius: 0; max-height: none; height: 100%; }
+  .hoja--lateral { width: min(440px, 100%); border-radius: var(--radio-xl) 0 0 var(--radio-xl); }
+  .hoja--centro { width: min(440px, 100%); border-radius: var(--radio-xl) 0 0 var(--radio-xl); }
+  .hoja__cabecera::before { display: none; }
+  .timeline__texto { font-size: 0.78rem; }
+}
+
+/* Portátil */
+
+@media (min-width: 1024px) {
+  .contenedor { padding: 22px 32px 0; }
+  .topbar__contenido { padding: 0 32px; }
+  .layout-dos { grid-template-columns: minmax(0, 1fr) 380px; gap: 26px; align-items: start; }
+  .layout-dos__lateral { position: sticky; top: calc(var(--topbar-alto) + 16px); }
+  .cascada { columns: 3; column-gap: 20px; }
+  .cascada > * { margin-bottom: 20px; }
+  .filtros { grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
+  .filtros__selects { grid-template-columns: repeat(3, 180px); }
+  .banner { min-height: 320px; padding: 46px 56px; }
+  .banner__girasol--grande { width: 360px; right: -70px; top: -100px; }
+  .banner--con-imagen { grid-template-columns: minmax(0, 1fr) 290px; }
+  .bottom-nav { max-width: 560px; bottom: 16px; }
+  .fondo__girasol--a { width: 460px; }
+  .fondo__girasol--b { width: 340px; }
+}
+
+/* Escritorio */
+
+@media (min-width: 1280px) {
+  .cascada { columns: 4; }
+  .layout-dos { grid-template-columns: minmax(0, 1fr) 400px; }
+  .layout-dos .cascada { columns: 3; }
+  .banner__titulo { font-size: 4.2rem; }
+}
+
+/* Escritorio amplio */
+
+@media (min-width: 1440px) {
+  .contenedor,
+  .topbar__contenido { max-width: 1360px; }
+}
+
+/* Pantallas más anchas que altas (tablet horizontal, portátil, escritorio) */
+
+@media (min-aspect-ratio: 4/5) {
+  .fondo__imagen {
+    background-image: url("fondo-girasoles-horizontal.jpg");
+  }
+}
+
+/* La regla base de .modal__caja--info sigue mandando sobre la anterior en esta pantalla */
+@media (min-width: 768px) {
+  .modal__caja--info { padding: 0; }
+}
+
+/* La regla base de .buzon sigue mandando sobre la anterior en esta pantalla */
+@media (min-width: 768px) {
+  .buzon { margin-top: 8px; }
+}
+
+@media (max-width: 720px) {
+  .info { grid-template-columns: 1fr; }
+  .info__visual { min-height: 230px; }
+  .info__texto { padding: 18px 16px; }
+  .info__nombre { font-size: 1.35rem; }
+  .info__pie { position: sticky; bottom: 0; background: #FFFCF4; padding-bottom: 6px; }
+  .checkout-cuenta { align-items: flex-start; }
+  .dev-item { grid-template-columns: auto minmax(0, 1fr) 64px; }
+  .correo-admin { grid-template-columns: auto minmax(0, 1fr); }
+  .correo-admin .pill { grid-column: 2; justify-self: start; }
+  .pasos { gap: 4px; }
+  .pasos li { font-size: 0.66rem; gap: 4px; padding: 6px 4px; }
+  .pasos li span { width: 18px; height: 18px; }
+}

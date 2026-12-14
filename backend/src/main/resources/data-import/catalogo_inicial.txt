@@ -1,0 +1,19 @@
+# ==========================================================================================
+#  GlowLab - Catálogo inicial para importar (BufferedReader)
+#  Formato (separado por |):
+#  marca|categoria|producto|descripcion|sku|tono|codigo_hex|acabado|precio|stock_actual|stock_minimo|fecha_vencimiento(AAAA-MM-DD)[|imagen_url]
+#  - La columna 13 (imagen_url) es opcional: un enlace https://... a la foto del tono.
+#  - Las líneas que empiezan con # se ignoran.
+#  - Si el SKU ya existe en la base de datos, la línea se omite (no se duplica).
+# ==========================================================================================
+GlowLab Studio|Labios|Labial Líquido Velvet|Alta pigmentación y textura suave sin resecar|GL-LAB-01|Nude Rosé|#C97A82|Mate|28000|15|5|2027-08-15
+GlowLab Studio|Labios|Labial Líquido Velvet|Alta pigmentación y textura suave sin resecar|GL-LAB-03|Coral Sunset|#E86A4F|Mate|28000|18|5|2027-11-30
+GlowLab Studio|Labios|Gloss Sunflower Shine|Brillo jugoso con aceite de girasol|GL-LAB-04|Honey Glaze|#E7A64B|Gloss|24000|20|6|2028-01-15
+GlowLab Studio|Labios|Gloss Sunflower Shine|Brillo jugoso con aceite de girasol|GL-LAB-05|Cherry Pop|#B3263A|Gloss|24000|10|6|2028-01-15
+Velours Paris|Rostro|Rubor Líquido Dewy|Efecto rubor natural modulable|GL-ROS-02|Rose Petal|#D9828F|Satinado|34000|8|4|2027-12-12
+Velours Paris|Rostro|Base Fluida Skin Silk|Cobertura media con acabado natural|GL-ROS-03|Warm Beige|#D8AE86|Natural|52000|14|5|2027-10-20
+Velours Paris|Rostro|Base Fluida Skin Silk|Cobertura media con acabado natural|GL-ROS-04|Golden Tan|#B9855A|Natural|52000|3|5|2027-10-20
+GlowLab Studio|Ojos|Paleta Girasol Dorado|9 sombras cálidas mate y metalizadas|GL-OJO-02|Golden Hour|#C8902E|Metalizado|68000|6|3|2028-03-01
+GlowLab Studio|Ojos|Delineador Precision Ink|Punta fina resistente al agua|GL-OJO-03|Espresso Brown|#3B2314|Mate|26000|22|5|2027-07-07
+Aura Skin|Skincare|Sérum Iluminador Glow|Hidratación con acabado luminoso|GL-SKI-02|Sun Drop|#F7C873|Gloss|45000|11|3|2027-12-01
+Aura Skin|Skincare|Bálsamo Labial Nutritivo|Manteca de karité y vitamina E|GL-SKI-03|Clear Balm|#F5E6C8|Natural|18000|30|8|2028-05-10
