@@ -7,6 +7,8 @@ package GlowLab.Backend.exception;
  */
 public class BusinessConflictException extends DomainException {
 
+    private static final long serialVersionUID = 1L;
+
     public BusinessConflictException(String mensaje) {
         super(mensaje);
     }

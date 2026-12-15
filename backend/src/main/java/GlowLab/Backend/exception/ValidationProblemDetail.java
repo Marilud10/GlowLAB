@@ -3,6 +3,7 @@ package GlowLab.Backend.exception;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;
 
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -24,9 +25,11 @@ import java.util.Map;
  * }
  * }</pre>
  */
-public class ValidationProblemDetail extends ProblemDetail {
+public final class ValidationProblemDetail extends ProblemDetail {
 
-    private final Map<String, List<String>> errors = new LinkedHashMap<>();
+    private static final long serialVersionUID = 1L;
+
+    private final LinkedHashMap<String, ArrayList<String>> errors = new LinkedHashMap<>();
 
     public ValidationProblemDetail(String detail) {
         super(HttpStatus.BAD_REQUEST.value());
@@ -35,13 +38,13 @@ public class ValidationProblemDetail extends ProblemDetail {
 
     /** Agrega un mensaje al campo (sin repetir mensajes). */
     public ValidationProblemDetail agregar(String campo, String mensaje) {
-        List<String> lista = errors.computeIfAbsent(campo, c -> new java.util.ArrayList<>());
+        ArrayList<String> lista = errors.computeIfAbsent(campo, c -> new ArrayList<>());
         if (!lista.contains(mensaje)) lista.add(mensaje);
         return this;
     }
 
     /** Se serializa como la propiedad "errors" del JSON. */
     public Map<String, List<String>> getErrors() {
-        return Collections.unmodifiableMap(errors);
+        return Collections.unmodifiableMap(new LinkedHashMap<String, List<String>>(errors));
     }
 }
