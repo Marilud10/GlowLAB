@@ -2,6 +2,7 @@ package GlowLab.Backend;
 
 import GlowLab.Backend.service.AdministradorService;
 import GlowLab.Backend.service.BannerService;
+import GlowLab.Backend.service.CategoriaService;
 import GlowLab.Backend.service.ClienteService;
 import GlowLab.Backend.service.ProductoService;
 import org.springframework.boot.ApplicationRunner;
@@ -25,16 +26,19 @@ public class BackendApplication {
 
     /**
      * Al arrancar: crea el administrador inicial (si no hay ninguno), el cliente técnico INVITADO,
-     * el banner por defecto y la ficha de los productos iniciales que aún no la tienen.
+     * el banner por defecto, la ficha de los productos iniciales que aún no la tienen
+     * y las letras del código automático de las categorías que todavía no las tienen.
      */
     @Bean
     ApplicationRunner datosIniciales(AdministradorService adminService, ClienteService clienteService,
-                                     BannerService bannerService, ProductoService productoService) {
+                                     BannerService bannerService, ProductoService productoService,
+                                     CategoriaService categoriaService) {
         return args -> {
             adminService.crearAdminInicial();
             clienteService.asegurarInvitado();
             bannerService.asegurarBanner();
             productoService.fichasIniciales();
+            categoriaService.asignarPrefijosFaltantes();
         };
     }
 }

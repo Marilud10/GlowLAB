@@ -134,7 +134,7 @@ public class VarianteProductoDTO {
 
     /**
      * Grupo de validación que solo se aplica al CREAR un tono (POST /api/admin/variantes).
-     * Al editar, marca, categoría, producto, SKU y stock actual pueden no llegar.
+     * Al editar, marca, categoría, producto y stock actual pueden no llegar. El SKU nunca es obligatorio: se genera solo.
      */
     public interface AlCrear { }
 
@@ -146,7 +146,8 @@ public class VarianteProductoDTO {
      * @param categoria        Categoría. Obligatoria al crear. Ejemplo: {@code "Labios"}.
      * @param producto         Producto. Obligatorio al crear (si no existe, se crea). Ejemplo: {@code "Labial Líquido Velvet"}.
      * @param descripcion      Descripción del producto (opcional). Ejemplo: {@code "Acabado mate de larga duración."}.
-     * @param sku              SKU. Obligatorio al crear; que no se repita es regla de negocio (409). Ejemplo: {@code "LAB-VEL-09"}.
+     * @param sku              Código del tono (opcional). Si no llega, se genera solo con la categoría: GL-{prefijo}-{número},
+     *                         por ejemplo {@code "GL-UNA-01"}. Si llega, que no se repita es regla de negocio (409).
      * @param tono             Nombre del tono. Obligatorio. Ejemplo: {@code "Coral Sol"}.
      * @param codigoHex        Color. Obligatorio, formato {@code #RRGGBB}. Ejemplo: {@code "#F2784B"}.
      * @param imagenUrl        Foto (opcional): {@code /uploads/...} o enlace http(s). Ejemplo: {@code "/uploads/coral.png"}.
@@ -165,7 +166,7 @@ public class VarianteProductoDTO {
             @NotBlank(groups = AlCrear.class, message = "Escribe la categoría.") String categoria,
             @NotBlank(groups = AlCrear.class, message = "Escribe el producto.") String producto,
             String descripcion,
-            @NotBlank(groups = AlCrear.class, message = "Escribe el SKU.") String sku,
+            String sku,
             @NotBlank(message = "Escribe el tono.") String tono,
             @NotNull(message = "Escribe el color hex (#RRGGBB).")
             @Pattern(regexp = "#[0-9A-Fa-f]{6}", message = "Escribe el color hex (#RRGGBB).") String codigoHex,

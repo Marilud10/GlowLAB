@@ -486,3 +486,54 @@
 .mensaje-admin--felicitacion { border-left: 4px solid var(--hoja); }
 .mensaje-admin--idea_producto { border-left: 4px solid var(--amarillo); }
 .mensaje-admin--sugerencia { border-left: 4px solid var(--azul); }
+
+/* ---------- Código automático de la categoría y marcas ---------- */
+.categoria__codigo {
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--naranja);
+  background: var(--crema-2);
+  border-radius: 999px;
+  padding: 2px 8px;
+}
+
+.lista-marcas-admin {
+  display: grid;
+  gap: 8px;
+}
+
+.marca-admin {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px 10px 16px;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-m);
+  background: var(--superficie);
+}
+
+.marca-admin__nombre {
+  flex: 1;
+  min-width: 0;
+  font-weight: 800;
+  color: var(--espresso);
+  overflow-wrap: anywhere;
+}
+
+.btn--enlace {
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  font-weight: 800;
+  color: var(--naranja);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.input[readonly] {
+  background: var(--crema-1);
+  color: var(--naranja);
+  cursor: default;
+}

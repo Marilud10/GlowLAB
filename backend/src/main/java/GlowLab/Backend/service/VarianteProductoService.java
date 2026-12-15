@@ -218,12 +218,14 @@ public class VarianteProductoService {
     @Transactional
     public VarianteProductoDTO crearVariante(VarianteProductoDTO.Datos d) {
         validarDatosVariante(d, true);
-        String sku = d.sku().trim().toUpperCase();
-        if (varianteRepository.existsByCodigoSku(sku)) {
-            throw new BusinessConflictException("Ya existe una variante con el SKU " + sku);
+        // Si el admin no escribe el código, se genera solo con el contador de la categoría (GL-UNA-01, GL-UNA-02...).
+        String skuEscrito = tieneTexto(d.sku()) ? d.sku().trim().toUpperCase() : null;
+        if (skuEscrito != null && varianteRepository.existsByCodigoSku(skuEscrito)) {
+            throw new BusinessConflictException("Ya existe una variante con el SKU " + skuEscrito);
         }
         Marca marca = marcaService.obtenerOCrear(d.marca().trim());
         Categoria categoria = categoriaService.obtenerOCrear(d.categoria().trim());
+        String sku = skuEscrito != null ? skuEscrito : categoriaService.reservarCodigo(categoria);
         Producto producto = productoService.obtenerOCrear(marca, categoria, d.producto().trim(),
                 d.descripcion() == null ? null : d.descripcion().trim());
         productoService.guardarFicha(producto, d);
@@ -322,7 +324,6 @@ public class VarianteProductoService {
             if (!tieneTexto(d.marca())) errores.add("marca");
             if (!tieneTexto(d.categoria())) errores.add("categoría");
             if (!tieneTexto(d.producto())) errores.add("producto");
-            if (!tieneTexto(d.sku())) errores.add("SKU");
             if (d.stockActual() == null || d.stockActual() < 0) errores.add("stock actual (≥ 0)");
         }
         if (!tieneTexto(d.tono())) errores.add("tono");
