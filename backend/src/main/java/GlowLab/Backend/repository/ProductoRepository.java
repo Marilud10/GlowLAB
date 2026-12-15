@@ -13,4 +13,6 @@ public interface ProductoRepository extends JpaRepository<Producto, Integer> {
     List<Producto> findByNombre(String nombre);
 
     long countByCategoriaIdCategoria(Integer idCategoria);
+
+    long countByMarcaIdMarca(Integer idMarca);
 }

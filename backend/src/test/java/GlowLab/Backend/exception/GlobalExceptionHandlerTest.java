@@ -151,7 +151,9 @@ class GlobalExceptionHandlerTest extends PruebaMvcBase {
                         .contentType(MediaType.APPLICATION_JSON).content(tono))
                 .andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.errors.marca[0]").value("Escribe la marca."))
-                .andExpect(jsonPath("$.errors.sku[0]").value("Escribe el SKU."));
+                .andExpect(jsonPath("$.errors.categoria[0]").value("Escribe la categoría."))
+                // El SKU ya no se pide: se genera solo con la categoría (GL-UNA-01...)
+                .andExpect(jsonPath("$.errors.sku").doesNotExist());
         // Al editar esos datos no son obligatorios: pasa la validación y llega al service
         mvc.perform(put("/api/admin/variantes/7").header("Authorization", bearer(token))
                         .contentType(MediaType.APPLICATION_JSON).content(tono))

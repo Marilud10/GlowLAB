@@ -442,3 +442,33 @@ CREATE TABLE IF NOT EXISTS correos_enviados (
     CONSTRAINT fk_correos_cliente FOREIGN KEY (id_cliente) REFERENCES clientes(id_cliente),
     CONSTRAINT fk_correos_variante FOREIGN KEY (id_variante) REFERENCES variantes_producto(id_variante)
 );
+
+-- =====================================================================
+--  AMPLIACIÓN v4 (código automático por categoría)
+--  · Cada categoría tiene sus letras (prefijo) y un contador: al crear un
+--    producto en "Uñas" recibe GL-UNA-01, luego GL-UNA-02...
+--  · El contador sube DENTRO de la base de datos con
+--    UPDATE categorias SET ultimo_codigo = ultimo_codigo + 1
+--  · Si tu base ya existía, Hibernate agrega las columnas al arrancar.
+-- =====================================================================
+
+ALTER TABLE categorias
+    ADD COLUMN prefijo VARCHAR(5) NULL UNIQUE,
+    ADD COLUMN ultimo_codigo INT NOT NULL DEFAULT 0;
+
+UPDATE categorias SET prefijo = CASE nombre
+    WHEN 'Labios' THEN 'LAB'
+    WHEN 'Rostro' THEN 'ROS'
+    WHEN 'Ojos' THEN 'OJO'
+    WHEN 'Skincare' THEN 'SKI'
+    ELSE NULL END;
+
+-- El contador arranca en el número más alto que ya se usó en cada categoría
+UPDATE categorias c
+SET c.ultimo_codigo = COALESCE((
+    SELECT MAX(CAST(SUBSTRING_INDEX(v.codigo_sku, '-', -1) AS UNSIGNED))
+    FROM variantes_producto v
+    JOIN productos p ON p.id_producto = v.id_producto
+    WHERE p.id_categoria = c.id_categoria
+      AND v.codigo_sku LIKE CONCAT('GL-', c.prefijo, '-%')
+), 0);

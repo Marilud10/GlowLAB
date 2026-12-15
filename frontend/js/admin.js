@@ -14,6 +14,7 @@ const adminEstado = {
   clientes: [],
   ofertas: [],
   categorias: [],
+  marcas: [],
   pedidos: [],
   filtroTexto: "",
   soloBajo: false,
@@ -98,6 +99,12 @@ function initAdmin() {
   $("#prod-archivo").addEventListener("change", (e) => subirImagenCampo(e.target, "#prod-imagen", actualizarPreviewProducto));
   ["#prod-imagen", "#prod-color", "#prod-tono"].forEach((s) => $(s).addEventListener("input", actualizarPreviewProducto));
   ["#prod-frase", "#prod-categoria", "#prod-exclusivo"].forEach((s) => $(s).addEventListener("input", previewFraseAdmin));
+  $("#prod-categoria").addEventListener("change", mostrarCodigoProducto);
+  $("#btn-ir-marcas").addEventListener("click", () => {
+    cerrarModal("modal-producto");
+    cambiarSeccion("categorias");
+    setTimeout(() => $("#marca-nombre").focus(), 50);
+  });
   $("#btn-quitar-imagen").addEventListener("click", () => {
     $("#prod-imagen").value = "";
     actualizarPreviewProducto();
@@ -121,6 +128,12 @@ function initAdmin() {
   $("#form-categoria").addEventListener("submit", guardarCategoria);
   $("#btn-cat-cancelar").addEventListener("click", limpiarFormCategoria);
   $("#lista-categorias-admin").addEventListener("click", accionCategorias);
+  ["#cat-nombre", "#cat-prefijo"].forEach((s) => $(s).addEventListener("input", previewPrefijoCategoria));
+
+  // Marcas
+  $("#form-marca").addEventListener("submit", guardarMarca);
+  $("#btn-marca-cancelar").addEventListener("click", limpiarFormMarca);
+  $("#lista-marcas-admin").addEventListener("click", accionMarcas);
 
   // Banner y ofertas
   $("#form-banner").addEventListener("input", previewBanner);
@@ -221,7 +234,7 @@ function cambiarSeccion(seccion) {
     productos: cargarInventario,
     pedidos: cargarPedidosAdmin,
     clientes: cargarClientes,
-    categorias: cargarCategoriasAdmin,
+    categorias: () => (cargarCategoriasAdmin(), cargarMarcasAdmin()),
     alertas: () => (cargarAlertas(), cargarCorreosAdmin()),
     banner: cargarBannerAdmin,
     devoluciones: cargarDevolucionesAdmin,
@@ -363,6 +376,7 @@ async function cargarCategoriasAdmin() {
           <span class="categoria__icono">${ico(c.icono)}</span>
           <span class="categoria__nombre">${esc(c.nombre)}</span>
           <span class="texto-peq texto-sec">${c.totalProductos} producto(s)</span>
+          ${c.prefijo ? `<span class="categoria__codigo" title="Código de sus productos">GL-${esc(c.prefijo)}-01…</span>` : ""}
           <div class="acciones acciones--centro">
             <button class="btn-icono btn-icono--peq" data-editar-cat="${c.idCategoria}" aria-label="Editar ${esc(c.nombre)}">${ico("editar")}</button>
             <button class="btn-icono btn-icono--peq btn-icono--peligro" data-eliminar-cat="${c.idCategoria}" aria-label="Eliminar ${esc(c.nombre)}">${ico("papelera")}</button>
@@ -381,12 +395,32 @@ function limpiarFormCategoria() {
   $("#cat-titulo-form").textContent = "Nueva categoría";
   $("#btn-cat-cancelar").classList.add("oculto");
   $("#cat-error").textContent = "";
+  previewPrefijoCategoria();
+}
+
+/** Letras del código como las calcula el backend: "Uñas" → UNA (sin tildes ni ñ, 3 primeras letras). */
+function letrasCodigo(nombre) {
+  const letras = (nombre || "").normalize("NFD").replace(/\p{M}/gu, "").toUpperCase().replace(/[^A-Z]/g, "");
+  return letras.length < 2 ? "" : letras.slice(0, 3);
+}
+
+function previewPrefijoCategoria() {
+  const f = $("#form-categoria");
+  const escrito = f.prefijo.value.trim().toUpperCase();
+  const prefijo = escrito || letrasCodigo(f.nombre.value) || "UNA";
+  $("#cat-prefijo-vista").textContent = f.dataset.id
+    ? `Los productos nuevos de esta categoría recibirán GL-${prefijo}-…  (los que ya existen conservan su código).`
+    : `Los productos de esta categoría recibirán su código solo: GL-${prefijo}-01, GL-${prefijo}-02…`;
 }
 
 async function guardarCategoria(e) {
   e.preventDefault();
   const f = e.target;
-  const datos = { nombre: f.nombre.value.trim(), icono: (f.querySelector('input[name="icono"]:checked') || {}).value };
+  const datos = {
+    nombre: f.nombre.value.trim(),
+    icono: (f.querySelector('input[name="icono"]:checked') || {}).value,
+    prefijo: f.prefijo.value.trim().toUpperCase() || null,
+  };
   try {
     await api(f.dataset.id ? `/admin/categorias/${f.dataset.id}` : "/admin/categorias", { method: f.dataset.id ? "PUT" : "POST", body: JSON.stringify(datos) });
     toast(f.dataset.id ? "Categoría actualizada" : `Categoría ${datos.nombre} creada`, "ok");
@@ -408,10 +442,12 @@ async function accionCategorias(e) {
     const f = $("#form-categoria");
     f.dataset.id = c.idCategoria;
     f.nombre.value = c.nombre;
+    f.prefijo.value = c.prefijo || "";
     const radio = f.querySelector(`input[name="icono"][value="${c.icono}"]`);
     if (radio) radio.checked = true;
     $("#cat-titulo-form").textContent = `Editar ${c.nombre}`;
     $("#btn-cat-cancelar").classList.remove("oculto");
+    previewPrefijoCategoria();
     f.nombre.focus();
   }
   if (eliminar) {
@@ -421,6 +457,82 @@ async function accionCategorias(e) {
       await api(`/admin/categorias/${c.idCategoria}`, { method: "DELETE" });
       toast("Categoría eliminada", "ok");
       cargarCategoriasAdmin();
+      cargarSugerenciasFormulario();
+    } catch (err) {
+      toast(err.message, "error", 8000);
+    }
+  }
+}
+
+/* ---------- Marcas ---------- */
+async function cargarMarcasAdmin() {
+  try {
+    adminEstado.marcas = await api("/admin/marcas");
+    $("#lista-marcas-admin").innerHTML = adminEstado.marcas.length
+      ? adminEstado.marcas
+          .map(
+            (m) => `<div class="marca-admin">
+          <span class="marca-admin__nombre">${esc(m.nombre)}</span>
+          <span class="texto-peq texto-sec">${m.totalProductos} producto(s)</span>
+          <button class="btn-icono btn-icono--peq" data-editar-marca="${m.idMarca}" aria-label="Editar ${esc(m.nombre)}">${ico("editar")}</button>
+          <button class="btn-icono btn-icono--peq btn-icono--peligro" data-eliminar-marca="${m.idMarca}" aria-label="Eliminar ${esc(m.nombre)}">${ico("papelera")}</button>
+        </div>`
+          )
+          .join("")
+      : `<p class="texto-sec">Aún no hay marcas. Crea la primera con el formulario.</p>`;
+  } catch (e) {
+    pintarError($("#lista-marcas-admin"), e);
+  }
+}
+
+function limpiarFormMarca() {
+  const f = $("#form-marca");
+  f.reset();
+  f.dataset.id = "";
+  $("#marca-titulo-form").textContent = "Nueva marca";
+  $("#btn-marca-cancelar").classList.add("oculto");
+  $("#marca-error").textContent = "";
+}
+
+async function guardarMarca(e) {
+  e.preventDefault();
+  const f = e.target;
+  const datos = { nombre: f.nombre.value.trim() };
+  const editar = !!f.dataset.id;
+  try {
+    await api(editar ? `/admin/marcas/${f.dataset.id}` : "/admin/marcas", { method: editar ? "PUT" : "POST", body: JSON.stringify(datos) });
+    toast(editar ? "Marca actualizada" : `Marca ${datos.nombre} creada`, "ok");
+    limpiarFormMarca();
+    cargarMarcasAdmin();
+    cargarSugerenciasFormulario();
+    if (editar) cargarInventario();
+  } catch (err) {
+    $("#marca-error").textContent = err.message;
+    avisarError(err);
+  }
+}
+
+async function accionMarcas(e) {
+  const editar = e.target.closest("[data-editar-marca]");
+  const eliminar = e.target.closest("[data-eliminar-marca]");
+  const buscar = (id) => adminEstado.marcas.find((m) => m.idMarca === Number(id));
+  if (editar) {
+    const m = buscar(editar.dataset.editarMarca);
+    const f = $("#form-marca");
+    f.dataset.id = m.idMarca;
+    f.nombre.value = m.nombre;
+    $("#marca-titulo-form").textContent = `Editar ${m.nombre}`;
+    $("#btn-marca-cancelar").classList.remove("oculto");
+    $("#marca-error").textContent = "";
+    f.nombre.focus();
+  }
+  if (eliminar) {
+    const m = buscar(eliminar.dataset.eliminarMarca);
+    if (!(await confirmar(`¿Eliminar la marca ${m.nombre}?`, "Solo se puede eliminar si no tiene productos.", "Sí, eliminar"))) return;
+    try {
+      await api(`/admin/marcas/${m.idMarca}`, { method: "DELETE" });
+      toast("Marca eliminada", "ok");
+      cargarMarcasAdmin();
       cargarSugerenciasFormulario();
     } catch (err) {
       toast(err.message, "error", 8000);
@@ -542,13 +654,12 @@ function abrirFormProducto(v = null, modo = "nuevo") {
   $("#prod-error").textContent = "";
   $("#prod-archivo").value = "";
   $("#prod-titulo").textContent = { nuevo: "Nuevo producto", editar: "Editar producto y tono", tono: "Agregar tono" }[modo];
-  $("#prod-subtitulo").textContent = v ? `${v.producto} · ${v.marca}` : "Si la marca o el producto no existen, se crean solos.";
+  $("#prod-subtitulo").textContent = v ? `${v.producto} · ${v.marca}` : "Si el producto no existe, se crea solo. El código se genera con la categoría.";
   f.marca.value = v ? v.marca : "";
   f.categoria.value = v ? v.categoria : f.categoria.options[0]?.value || "";
   f.producto.value = v ? v.producto : "";
   f.descripcion.value = v ? v.descripcion || "" : "";
-  f.sku.value = modo === "editar" ? v.codigoSku : "";
-  f.sku.readOnly = modo === "editar";
+  $("#prod-sku").value = modo === "editar" ? v.codigoSku : "";
   f.tono.value = modo === "editar" ? v.tono : "";
   f.codigoHex.value = modo === "editar" ? hexSeguro(v.codigoHex) : "#D97B93";
   f.imagenUrl.value = modo === "editar" ? v.imagenUrl || "" : "";
@@ -569,7 +680,31 @@ function abrirFormProducto(v = null, modo = "nuevo") {
   }
   actualizarPreviewProducto();
   abrirModal("modal-producto");
-  setTimeout(() => (modo === "tono" ? f.sku : f.marca).focus(), 50);
+  mostrarCodigoProducto();
+  setTimeout(() => (modo === "tono" ? f.tono : f.marca).focus(), 50);
+}
+
+/**
+ * Muestra el código que recibirá el tono. Al crear es una vista previa (el número definitivo lo asigna
+ * la base de datos al guardar); al editar es el código real y no cambia.
+ */
+async function mostrarCodigoProducto() {
+  const f = $("#form-producto");
+  const campo = $("#prod-sku");
+  if (f.dataset.modo === "editar") {
+    $("#prod-sku-ayuda").textContent = "(no cambia)";
+    return;
+  }
+  $("#prod-sku-ayuda").textContent = "(automático)";
+  const categoria = f.categoria.value;
+  campo.value = "";
+  if (!categoria) return;
+  try {
+    const r = await api(`/admin/categorias/siguiente-codigo?categoria=${encodeURIComponent(categoria)}`);
+    if (f.categoria.value === categoria && f.dataset.modo !== "editar") campo.value = r.codigo;
+  } catch {
+    campo.placeholder = "Se genera al guardar";
+  }
 }
 
 function actualizarPreviewProducto() {
@@ -652,7 +787,7 @@ async function alternarVisibilidadProducto() {
 
 async function eliminarTonoActual() {
   const f = $("#form-producto");
-  if (!(await confirmar("¿Eliminar este tono?", `Se borrará ${f.sku.value}. Si ya se vendió no se podrá borrar.`, "Sí, eliminar"))) return;
+  if (!(await confirmar("¿Eliminar este tono?", `Se borrará ${$("#prod-sku").value}. Si ya se vendió no se podrá borrar.`, "Sí, eliminar"))) return;
   try {
     const r = await api(`/admin/variantes/${f.dataset.id}`, { method: "DELETE" });
     toast(r.mensaje, "ok");
@@ -683,7 +818,11 @@ async function eliminarProductoActual() {
 async function cargarSugerenciasFormulario() {
   try {
     const f = await api("/filtros");
-    $("#lista-marcas").innerHTML = f.marcas.map((m) => `<option value="${esc(m)}">`).join("");
+    const marcaActual = $("#prod-marca").value;
+    $("#prod-marca").innerHTML =
+      `<option value="" disabled ${marcaActual ? "" : "selected"}>Elige la marca</option>` +
+      f.marcas.map((m) => `<option value="${esc(m)}">${esc(m)}</option>`).join("");
+    if (marcaActual) $("#prod-marca").value = marcaActual;
     $("#lista-acabados").innerHTML = f.acabados.map((a) => `<option value="${esc(a)}">`).join("");
     $("#prod-categoria").innerHTML = (f.categoriasInfo || []).map((c) => `<option value="${esc(c.nombre)}">${esc(c.nombre)}</option>`).join("");
   } catch {
