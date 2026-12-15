@@ -15,7 +15,7 @@ import java.time.LocalDate;
 /**
  * Tono de un producto (la unidad que se vende y tiene stock), con los datos de su producto, marca y categoría.
  * <p>
- * <b>Salida</b> del catálogo (GET /api/catalogo, GET /api/productos/{id}) y del inventario del admin. No se valida: lo arma el servidor a partir de la base de datos.
+ * <b>Salida</b> del catálogo (GET /api/catalogo, GET /api/ultimas-unidades) y del inventario del admin. No se valida: lo arma el servidor a partir de la base de datos.
  * El record {@link Datos} es la <b>entrada</b> del formulario de producto/tono del admin.
  */
 public class VarianteProductoDTO {
@@ -192,7 +192,7 @@ public class VarianteProductoDTO {
     public record ResultadoImportacion(int leidos, int cargados, int omitidos, List<String> errores, List<String> omitidosDetalle) { }
 
     /**
-     * <b>Salida</b> de GET /api/combo-top-ventas: el Kit Top Ventas (los tonos más vendidos con descuento).
+     * <b>Salida</b> de GET /api/combo-top: el Kit Top Ventas (los tonos más vendidos con descuento).
      * No se valida: lo arma el servidor a partir de la base de datos.
      */
     public static class ComboTopVentas {

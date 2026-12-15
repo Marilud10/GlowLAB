@@ -16,7 +16,7 @@ import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ProblemDetail;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
-import org.springframework.lang.Nullable;
+import org.jspecify.annotations.Nullable;
 import org.springframework.validation.FieldError;
 import org.springframework.web.ErrorResponse;
 import org.springframework.web.bind.MethodArgumentNotValidException;
@@ -184,7 +184,7 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
     @ApiResponse(responseCode = "422", description = "No se cumple una regla de negocio",
             content = @Content(mediaType = "application/problem+json", schema = @Schema(implementation = ProblemDetail.class)))
     public ResponseEntity<Object> reglaNegocio(BusinessRuleException ex, WebRequest request) {
-        return dominio(ex, HttpStatus.UNPROCESSABLE_ENTITY, "regla-de-negocio", request);
+        return dominio(ex, HttpStatus.UNPROCESSABLE_CONTENT, "regla-de-negocio", request);
     }
 
     /** Restricción de la base de datos (UNIQUE/FK) que se escapó a las validaciones: 409 sin mostrar el SQL. */

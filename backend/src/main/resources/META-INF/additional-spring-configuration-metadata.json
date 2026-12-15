@@ -1,0 +1,93 @@
+{
+  "properties": [
+    {
+      "name": "glowlab.admin.usuario",
+      "type": "java.lang.String",
+      "description": "Usuario del administrador inicial (se crea en MySQL la primera vez que arranca).",
+      "defaultValue": "admin"
+    },
+    {
+      "name": "glowlab.admin.password",
+      "type": "java.lang.String",
+      "description": "Contraseña del administrador inicial; se guarda cifrada con BCrypt.",
+      "defaultValue": "GlowLab2026*"
+    },
+    {
+      "name": "glowlab.admin.nombre",
+      "type": "java.lang.String",
+      "description": "Nombre que se muestra del administrador inicial.",
+      "defaultValue": "Administradora GlowLab"
+    },
+    {
+      "name": "glowlab.uploads.carpeta",
+      "type": "java.lang.String",
+      "description": "Carpeta donde se guardan las imágenes que sube el admin (se sirven en /uploads/**).",
+      "defaultValue": "uploads"
+    },
+    {
+      "name": "glowlab.reportes.carpeta",
+      "type": "java.lang.String",
+      "description": "Carpeta de los reportes .txt y comprobantes.",
+      "defaultValue": "reportes"
+    },
+    {
+      "name": "glowlab.combo.cantidad",
+      "type": "java.lang.Integer",
+      "description": "Cuántos tonos más vendidos forman el Kit Top Ventas.",
+      "defaultValue": 3
+    },
+    {
+      "name": "glowlab.combo.porcentaje",
+      "type": "java.lang.Integer",
+      "description": "Descuento del Kit Top Ventas, en %.",
+      "defaultValue": 15
+    },
+    {
+      "name": "glowlab.puntos.pesos-por-punto",
+      "type": "java.lang.Integer",
+      "description": "Pesos de compra por cada punto de fidelización.",
+      "defaultValue": 1000
+    },
+    {
+      "name": "glowlab.tienda.direccion",
+      "type": "java.lang.String",
+      "description": "Dirección de la tienda para recoger pedidos (aparece en comprobantes y correos).",
+      "defaultValue": "GlowLab Studio · Cra. 7 #45-12, Bogotá"
+    },
+    {
+      "name": "glowlab.correo.habilitado",
+      "type": "java.lang.Boolean",
+      "description": "true envía correos reales por SMTP; false los registra como SIMULADO.",
+      "defaultValue": false
+    },
+    {
+      "name": "glowlab.correo.remitente",
+      "type": "java.lang.String",
+      "description": "Remitente de los correos.",
+      "defaultValue": "GlowLab <no-responder@glowlab.local>"
+    },
+    {
+      "name": "glowlab.devoluciones.dias",
+      "type": "java.lang.Integer",
+      "description": "Días después de la entrega para pedir una devolución.",
+      "defaultValue": 30
+    },
+    {
+      "name": "commerce.jwt.secret",
+      "type": "java.lang.String",
+      "description": "Clave HMAC para firmar los JWT (HS256). Mínimo 32 bytes en UTF-8; en producción usa la variable de entorno COMMERCE_JWT_SECRET."
+    },
+    {
+      "name": "commerce.jwt.minutos-admin",
+      "type": "java.lang.Long",
+      "description": "Minutos de vigencia del token del administrador.",
+      "defaultValue": 480
+    },
+    {
+      "name": "commerce.jwt.minutos-cliente",
+      "type": "java.lang.Long",
+      "description": "Minutos de vigencia del token de la clienta.",
+      "defaultValue": 10080
+    }
+  ]
+}

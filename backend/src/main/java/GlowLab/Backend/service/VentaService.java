@@ -111,7 +111,7 @@ public class VentaService {
         this.archivoTxt = archivoTxt;
         this.self = self;
         this.pesosPorPunto = pesosPorPunto;
-        observadoresIniciales.forEach(this::agregarObservador);
+        observadores.addAll(observadoresIniciales);
     }
 
     // =====================================================================

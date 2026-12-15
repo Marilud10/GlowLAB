@@ -874,10 +874,12 @@ let ofertasCache = [];
 let pedidosCache = [];
 
 async function cargarNotificaciones() {
-  const c = Estado.cliente();
+  // Los pedidos solo se piden si esta página envía el token de la clienta
+  // (en el panel admin no se envía, y la llamada respondería 401)
+  const conSesion = Estado.cliente() && tokenPara("/clientes/yo/pedidos");
   const [ofertas, pedidos] = await Promise.all([
     api("/ofertas").catch(() => []),
-    c ? api("/clientes/yo/pedidos").catch(() => []) : Promise.resolve([]),
+    conSesion ? api("/clientes/yo/pedidos").catch(() => []) : Promise.resolve([]),
   ]);
   ofertasCache = ofertas;
   pedidosCache = pedidos;

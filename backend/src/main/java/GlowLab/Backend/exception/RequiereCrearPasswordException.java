@@ -7,6 +7,8 @@ package GlowLab.Backend.exception;
  */
 public class RequiereCrearPasswordException extends BusinessConflictException {
 
+    private static final long serialVersionUID = 1L;
+
     private final String codigo;
 
     public RequiereCrearPasswordException(String codigo) {

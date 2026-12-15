@@ -6,6 +6,8 @@ package GlowLab.Backend.exception;
  */
 public class UnauthorizedException extends DomainException {
 
+    private static final long serialVersionUID = 1L;
+
     public UnauthorizedException(String mensaje) {
         super(mensaje);
     }

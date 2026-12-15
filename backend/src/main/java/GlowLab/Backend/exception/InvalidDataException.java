@@ -7,6 +7,8 @@ package GlowLab.Backend.exception;
  */
 public class InvalidDataException extends DomainException {
 
+    private static final long serialVersionUID = 1L;
+
     public InvalidDataException(String mensaje) {
         super(mensaje);
     }
