@@ -1,19 +1,37 @@
+<div align="center">
+
 # 🌻 GlowLab
 
-Tienda web de maquillaje con catálogo, carrito, cuentas de clientas con puntos y niveles, y un panel de administración completo.
+**Tienda web de maquillaje** con catálogo, carrito, cuentas de clientas con puntos y niveles, y un panel de administración completo.
 
-Tiene tres partes:
+![Java](https://img.shields.io/badge/Java-21-C86B0A)
+![Spring Boot](https://img.shields.io/badge/Spring%20Boot-4.2.0-6DB33F)
+![MySQL](https://img.shields.io/badge/MySQL-8-4479A1)
+![JWT](https://img.shields.io/badge/Seguridad-JWT%20HS256-F6C33B)
+![Frontend](https://img.shields.io/badge/Frontend-HTML%20%7C%20CSS%20%7C%20JS-3B2A1A)
+
+[Documentación](#-documentación) · [Inicio rápido](#-inicio-rápido) · [Funcionalidades](#-funcionalidades) · [Tokens JWT](#-seguridad-y-tokens-jwt) · [API](#-rutas-de-la-api)
+
+</div>
+
+---
+
+## 📌 ¿Qué es GlowLab?
+
+GlowLab tiene tres partes que corren por separado y se comunican por HTTP:
 
 | Parte | Tecnología | Carpeta |
 |---|---|---|
-| Frontend | HTML + CSS + JavaScript (sin frameworks) | `frontend/` |
-| Backend (API REST) | Java 21 · Spring Boot 4.2.0 · Spring Security 7 · JPA/Hibernate 7 | `backend/` |
-| Base de datos | MySQL · base `glowlab_db` | `database/` |
+| **Frontend** | HTML + CSS + JavaScript (sin frameworks) | `frontend/` |
+| **Backend** (API REST) | Java 21 · Spring Boot 4.2.0 · Spring Security 7 · JPA / Hibernate 7 | `backend/` |
+| **Base de datos** | MySQL · base `glowlab_db` | `database/` |
 
 ```
-Navegador (frontend)  ──fetch + Authorization: Bearer──►  Spring Boot :8081/api  ──JDBC──►  MySQL glowlab_db
-                      ◄──────────── JSON ───────────────
+Navegador (frontend) ── fetch + Authorization: Bearer ──►  Spring Boot :8081/api ── JDBC ──►  MySQL glowlab_db
+                     ◄──────────────── JSON ────────────
 ```
+
+El navegador **nunca** se conecta directo a MySQL: todo pasa por la API.
 
 ---
 
@@ -21,70 +39,28 @@ Navegador (frontend)  ──fetch + Authorization: Bearer──►  Spring Boot 
 
 | Documento | Qué tiene |
 |---|---|
-| [Documentación del proyecto (PDF)](docs/GlowLab_documentacion_proyecto.pdf) | Documento completo: objetivos, arquitectura, base de datos, seguridad, API, frontend y manual de uso |
+| [Documentación del proyecto (PDF)](docs/GlowLab_documentacion_proyecto.pdf) | Objetivos, arquitectura, base de datos, seguridad, API, frontend y manual de uso |
 | [Guía de estudio (PDF)](docs/GlowLab_guia_de_estudio.pdf) | Cómo se conecta todo, qué hace cada archivo, dónde están los tokens y preguntas de repaso |
-| [Diagrama de la base de datos](docs/diagrama_base_datos.png) | Diagrama lógico de las 17 tablas y sus relaciones (editable en `database/diagram_3nf.drawio`) |
-| [Arquitectura](docs/arquitectura.png) | Cómo se comunican el frontend, el backend y MySQL |
-| Swagger | `http://localhost:8081/swagger-ui.html` con el backend encendido |
-
-![Diagrama de la base de datos](docs/diagrama_base_datos.png)
-
-> En el diagrama, `categorias` aún no muestra las columnas `prefijo` y `ultimo_codigo` que se agregaron para el código automático (ver [Base de datos](#base-de-datos)).
+| [Diagrama de la base de datos](docs/diagrama_base_datos.png) | Las 17 tablas y sus relaciones (editable en `database/diagram_3nf.drawio`) |
+| [Arquitectura](docs/arquitectura.png) | Cómo se comunican frontend, backend y MySQL |
+| Swagger | `http://localhost:8081/swagger-ui.html` (con el backend encendido) |
+| Postman | `backend/postman_collection.json` |
 
 ---
 
-## Contenido
-
-1. [Funcionalidades](#funcionalidades)
-2. [Cómo correr el proyecto](#cómo-correr-el-proyecto)
-3. [Estructura de carpetas](#estructura-de-carpetas)
-4. [Arquitectura del backend](#arquitectura-del-backend)
-5. [Seguridad y tokens JWT](#seguridad-y-tokens-jwt)
-6. [Rutas de la API](#rutas-de-la-api)
-7. [Base de datos](#base-de-datos)
-8. [Errores de la API](#errores-de-la-api)
-9. [Pruebas, Swagger y Postman](#pruebas-swagger-y-postman)
-10. [Historial de cambios](#historial-de-cambios)
-11. [Equipo](#equipo)
-
----
-
-## Funcionalidades
-
-**Tienda (visitante y clienta)**
-- Inicio con banner, categorías, **Kit Top Ventas** (las 3 variantes más vendidas con 15 % de descuento), favoritos y ofertas.
-- Catálogo con búsqueda y filtros por categoría, marca y acabado; cada producto tiene sus tonos (variantes).
-- Carrito guardado en el navegador y compra como invitada o con cuenta. El backend recalcula precios y descuenta el stock en una sola transacción.
-- Seguimiento del pedido con código y comprobante en `.txt`.
-
-**Mi cuenta (clienta)**
-- Registro e inicio de sesión con código único (`GLOW-1042`) o correo + contraseña.
-- **Puntos y niveles**: 1 punto por cada $1.000; el nivel da un % de descuento.
-- Perfil, foto, cambio de contraseña, alertas por correo, historial de pedidos, devoluciones (30 días) y buzón de sugerencias.
-
-**Panel de administración**
-- Resumen con los números de la tienda.
-- Inventario de tonos: crear, editar, reponer stock, ocultar y eliminar; subir fotos; importar el catálogo desde `.txt`.
-- **Código automático por categoría**: al crear un producto en "Uñas" recibe `GL-UNA-01`, luego `GL-UNA-02`… El contador vive en MySQL.
-- **Categorías y marcas**: crear, renombrar y eliminar (solo si no tienen productos).
-- Pedidos y cambio de estado, ofertas, banner del inicio, alertas de stock, devoluciones, sugerencias, clientas, correos enviados y reportes `.txt`.
-
----
-
-## Cómo correr el proyecto
+## 🚀 Inicio rápido
 
 ### Requisitos
-- **JDK 21** (en IntelliJ: *File → Project Structure → SDK 21*).
-- **MySQL 8** y **MySQL Workbench**.
-- IntelliJ IDEA (o cualquier IDE con Maven). El proyecto trae Maven Wrapper (`mvnw`), no hace falta instalar Maven.
+- **JDK 21** (IntelliJ: *File → Project Structure → SDK 21*)
+- **MySQL 8** y **MySQL Workbench**
+- **IntelliJ IDEA** u otro IDE con Maven (el proyecto trae Maven Wrapper `mvnw`)
 
-### 1. Crear la base de datos (solo la primera vez)
-En MySQL Workbench abran `database/glowlab_db.sql` y ejecútenlo completo (⚡ Run).
-Se crea la base `glowlab_db` con sus tablas, datos de ejemplo, trigger, procedimiento, función y evento.
+### 1️⃣ Crear la base de datos (solo la primera vez)
+Abran `database/glowlab_db.sql` en MySQL Workbench y ejecútenlo completo (⚡ **Run**).
 
-> ⚠️ No lo vuelvan a ejecutar si la base ya existe: sale `Table 'clientes' already exists`. Las columnas nuevas las agrega Hibernate solo al arrancar (`spring.jpa.hibernate.ddl-auto=update`).
+> ⚠️ No lo vuelvan a ejecutar si la base ya existe (sale `Table 'clientes' already exists`). Las columnas nuevas las agrega Hibernate solo al arrancar.
 
-### 2. Poner **su** contraseña de MySQL
+### 2️⃣ Configurar su contraseña de MySQL
 En `backend/src/main/resources/application.properties`:
 
 ```properties
@@ -93,185 +69,238 @@ spring.datasource.username=root
 spring.datasource.password=SU_CONTRASEÑA_DE_MYSQL
 ```
 
-> ⚠️ **No suban su contraseña a GitHub.** Al hacer commit, desmarquen `application.properties` si solo cambiaron la contraseña. Si cada una tiene una distinta, el que la suba le dañará el arranque a las demás.
+> 🔒 **No suban su contraseña a GitHub.** Si solo cambiaron la contraseña, desmarquen `application.properties` al hacer commit.
 
-Si al arrancar sale `Access denied for user 'root'@'localhost'` (error 1045), la contraseña no es la correcta. Si sale `Unknown database 'glowlab_db'` (error 1049), falta el paso 1.
+### 3️⃣ Arrancar el backend
+Ejecuten `BackendApplication` en IntelliJ (botón ▶) o por consola:
 
-### 3. Arrancar el backend
-Abran la carpeta `backend/` en IntelliJ y ejecuten `BackendApplication` (botón ▶).
-Cuando la consola muestre `✨ GlowLab API lista en http://localhost:8081/api`, está listo.
-
-O por consola:
 ```bash
 cd backend
 ./mvnw spring-boot:run        # Windows: mvnw.cmd spring-boot:run
 ```
 
-### 4. Abrir el frontend
-Abran `frontend/index.html` en el navegador (o con Live Server). La URL de la API está en `frontend/js/app.js`:
-```js
-const API_URL = "http://localhost:8081/api";
-```
+Está listo cuando la consola muestra: `✨ GlowLab API lista en http://localhost:8081/api`
 
-### Cuenta de administradora
+### 4️⃣ Abrir el frontend
+Abran `frontend/index.html` en el navegador (o con Live Server).
+La dirección de la API está en `frontend/js/app.js` → `const API_URL = "http://localhost:8081/api";`
+
+### 🔑 Cuenta de administradora
+
 | Usuario | Contraseña |
 |---|---|
 | `admin` | `GlowLab2026*` |
 
-Se crea sola la primera vez que arranca el backend (`glowlab.admin.usuario` / `glowlab.admin.password` en `application.properties`). Se puede cambiar desde el panel.
+Se crea sola la primera vez que arranca el backend y se puede cambiar desde el panel.
+
+### 🛠️ Si algo falla
+
+| Mensaje en la consola | Causa | Solución |
+|---|---|---|
+| `Access denied for user 'root'@'localhost'` (1045) | Contraseña de MySQL incorrecta | Corregir `spring.datasource.password` |
+| `Unknown database 'glowlab_db'` (1049) | Falta crear la base | Ejecutar `database/glowlab_db.sql` |
+| `Port 8081 was already in use` | El backend ya está corriendo | Detener la ejecución anterior (■) |
+| `No hay conexión con el servidor` (en la página) | El backend está apagado | Arrancar `BackendApplication` |
 
 ---
 
-## Estructura de carpetas
+## ✨ Funcionalidades
+
+<table>
+<tr>
+<td valign="top" width="33%">
+
+**🛍️ Tienda**
+- Inicio con banner, categorías, favoritos y ofertas
+- **Kit Top Ventas**: las 3 variantes más vendidas con 15 % de descuento
+- Catálogo con búsqueda y filtros (categoría, marca, acabado)
+- Carrito y compra como invitada o con cuenta
+- Seguimiento del pedido y comprobante `.txt`
+
+</td>
+<td valign="top" width="33%">
+
+**💛 Mi cuenta**
+- Registro e inicio de sesión con código (`GLOW-1042`) o correo
+- **Puntos y niveles**: 1 punto por cada $1.000; el nivel da descuento
+- Perfil, foto y cambio de contraseña
+- Historial de pedidos
+- Devoluciones (30 días) y buzón de sugerencias
+- Alertas por correo de productos exclusivos
+
+</td>
+<td valign="top" width="33%">
+
+**🧰 Panel de administración**
+- Resumen con los números de la tienda
+- Inventario: crear, editar, reponer, ocultar y eliminar tonos
+- **Código automático** por categoría: `GL-UNA-01`, `GL-UNA-02`…
+- **Categorías y marcas**
+- Pedidos, ofertas, banner y alertas de stock
+- Devoluciones, clientas, correos y reportes `.txt`
+- Importar catálogo desde `.txt`
+
+</td>
+</tr>
+</table>
+
+---
+
+## 🗂️ Estructura del proyecto
 
 ```
 GlowLAB/
 ├── backend/
-│   ├── pom.xml                     dependencias (Spring Boot 4.2.0, Java 21)
-│   ├── postman_collection.json     pruebas de la API para Postman
+│   ├── pom.xml                       dependencias (Spring Boot 4.2.0, Java 21)
+│   ├── postman_collection.json       pruebas de la API
 │   └── src/
 │       ├── main/java/GlowLab/Backend/
-│       │   ├── BackendApplication.java   punto de entrada (main)
-│       │   ├── config/        SecurityConfig, WebConfig, OpenApiConfig
-│       │   ├── controller/    15 controladores REST (reciben HTTP)
-│       │   ├── dto/           14 DTO: lo que entra y sale en JSON (+ validaciones)
-│       │   ├── entity/        17 entidades @Entity = tablas
-│       │   ├── exception/     excepciones propias + GlobalExceptionHandler
+│       │   ├── BackendApplication.java   punto de entrada
+│       │   ├── config/        SecurityConfig · WebConfig · OpenApiConfig
+│       │   ├── controller/    15 controladores REST
+│       │   ├── dto/           14 DTO (entrada/salida JSON + validaciones)
+│       │   ├── entity/        17 entidades = tablas
+│       │   ├── exception/     excepciones + GlobalExceptionHandler
 │       │   ├── observer/      patrón Observer (puntos, stock, correos)
-│       │   ├── repository/    17 interfaces JpaRepository
-│       │   ├── security/      JwtService, CuentaUserDetailsService, CuentaVigenteValidator, SecurityProblemHandlers
-│       │   ├── service/       15 servicios con las reglas de negocio
-│       │   └── util/          archivos .txt, correos, validaciones de texto
-│       ├── main/resources/
-│       │   ├── application.properties
-│       │   ├── data-import/catalogo_inicial.txt
-│       │   └── META-INF/additional-spring-configuration-metadata.json
-│       └── test/java/…    pruebas (MockMvc + Mockito)
+│       │   ├── repository/    17 repositorios JPA
+│       │   ├── security/      JwtService · CuentaUserDetailsService · CuentaVigenteValidator · SecurityProblemHandlers
+│       │   ├── service/       15 servicios (reglas de negocio)
+│       │   └── util/          archivos .txt · correos · texto
+│       ├── main/resources/    application.properties · catálogo inicial
+│       └── test/              pruebas (MockMvc + Mockito)
 ├── database/
-│   ├── glowlab_db.sql       script de la base
-│   └── diagram_3nf.drawio   diagrama de la base (3FN)
-├── docs/                    documentación (PDF e imágenes)
+│   ├── glowlab_db.sql         script de la base
+│   └── diagram_3nf.drawio     diagrama editable
+├── docs/                      documentación (PDF e imágenes)
 └── frontend/
     ├── index.html · catalogo.html · cliente.html · admin.html
-    ├── css/   styles.css (paleta girasol), uno por página, responsive.css, effects.css
-    └── js/    app.js (compartido: API, tokens, carrito, avisos) + uno por página
+    ├── css/                   estilos (paleta girasol) + responsive
+    └── js/                    app.js (API, tokens, carrito, avisos) + uno por página
 ```
 
 ---
 
-## Arquitectura del backend
+## 🏗️ Arquitectura del backend
 
 ```
 Petición HTTP
-   │
    ▼
-SecurityFilterChain   valida el token (config/SecurityConfig)
+SecurityFilterChain   valida el token JWT
    ▼
-Controller            recibe la petición y devuelve JSON (DTO)
+Controller            recibe la petición y responde JSON (DTO)
    ▼
 Service               reglas de negocio + @Transactional
    ▼
 Repository            JpaRepository → consultas a MySQL
    ▼
-Entity                clases @Entity mapeadas a las tablas (Hibernate)
+Entity                clases @Entity = tablas (Hibernate)
 ```
 
 | Patrón | Dónde | Para qué |
 |---|---|---|
-| Capas | controller → service → repository → entity | Cada clase con una sola responsabilidad |
-| DTO | `dto/` | No exponer entidades y validar la entrada (Jakarta Validation) |
-| Repository | `repository/` | Consultas con Spring Data JPA (y JPQL con `@Query`) |
-| Observer | `observer/` + `VentaService` | Al confirmar una compra se avisa a `FidelizacionObserver` (puntos), `AlertaStockObserver` (stock bajo) y `CorreoExclusivosObserver` (correos) |
-| Inyección de dependencias | constructores | Spring crea y conecta los `@Service`, `@RestController`… |
-| Manejo global de errores | `GlobalExceptionHandler` | Todos los errores con el mismo formato (RFC 9457) |
+| **Capas** | controller → service → repository → entity | Una responsabilidad por clase |
+| **DTO** | `dto/` | No exponer entidades y validar la entrada |
+| **Repository** | `repository/` | Consultas con Spring Data JPA y JPQL |
+| **Observer** | `observer/` + `VentaService` | Al confirmar una compra se avisa a puntos, stock y correos |
+| **Inyección de dependencias** | constructores | Spring crea y conecta los componentes |
+| **Manejo global de errores** | `GlobalExceptionHandler` | Todos los errores en formato RFC 9457 |
 
 ---
 
-## Seguridad y tokens JWT
+## 🔐 Seguridad y tokens JWT
 
-La API es **sin estado (STATELESS)**: el servidor no guarda sesiones. Al iniciar sesión entrega un **token JWT firmado (HS256)** y el navegador lo manda en cada petición protegida:
+La API es **sin estado (STATELESS)**: el servidor no guarda sesiones. Al iniciar sesión entrega un **token JWT firmado con HS256** y el navegador lo envía en cada petición protegida:
 
-```
+```http
 Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
 ```
 
-**Flujo**
+### Flujo
 1. `POST /api/admin/login` o `/api/clientes/login` con usuario y contraseña.
-2. `AuthService` valida con `AuthenticationManager` + **BCrypt** (las contraseñas nunca se guardan en texto plano).
+2. `AuthService` valida con `AuthenticationManager` + **BCrypt**.
 3. `JwtService.emitir()` firma el token con `commerce.jwt.secret`.
-4. Se responde un `TokenResponse` (`accessToken`, `tokenType: Bearer`, `expiresIn`, `expiresAt`…).
-5. El navegador lo guarda y `api()` de `app.js` lo agrega en cada petición.
-6. En cada petición, `JwtDecoder` revisa firma y vencimiento, y `CuentaVigenteValidator` revisa que la cuenta exista y no haya cambiado su contraseña.
+4. Se responde un `TokenResponse` (`accessToken`, `tokenType`, `expiresIn`, `expiresAt`…).
+5. El navegador lo guarda y `api()` (en `app.js`) lo agrega a cada petición.
+6. En cada petición, `JwtDecoder` revisa firma y vencimiento, y `CuentaVigenteValidator` revisa que la cuenta siga vigente.
 
-**Dónde está cada cosa**
+### ¿Dónde está cada cosa?
 
 | Qué | Dónde |
 |---|---|
-| Clave secreta | `application.properties` → `commerce.jwt.secret` (o variable de entorno `COMMERCE_JWT_SECRET`) |
-| Duración | `commerce.jwt.minutos-admin=480` (8 h) · `commerce.jwt.minutos-cliente=10080` (7 días) |
+| Clave secreta | `application.properties` → `commerce.jwt.secret` (o variable `COMMERCE_JWT_SECRET`) |
+| Duración | Admin 8 h (`minutos-admin=480`) · Clienta 7 días (`minutos-cliente=10080`) |
 | Encoder, decoder y rutas protegidas | `config/SecurityConfig.java` |
 | Creación del token | `security/JwtService.java` → `emitir()` |
 | Login | `service/AuthService.java` · `controller/AuthController.java` |
 | Validación extra | `security/CuentaVigenteValidator.java` |
 | Respuestas 401 / 403 | `security/SecurityProblemHandlers.java` |
-| Token de la clienta en el navegador | `localStorage` → `glowlab_token_cliente` |
-| Token del admin en el navegador | `sessionStorage` → `glowlab_admin` (se borra al cerrar la pestaña) |
+| Token de la clienta (navegador) | `localStorage` → `glowlab_token_cliente` |
+| Token del admin (navegador) | `sessionStorage` → `glowlab_admin` |
 | Envío del token | `frontend/js/app.js` → `tokenPara()` y `api()` |
 
-**Claims del token**: `sub` (usuario o código de la clienta), `iat`, `exp`, `scope` (`ADMIN` o `CLIENTE`), `id_cliente` (solo clientas) y `pwd` (huella de la contraseña vigente, para invalidar tokens viejos cuando cambia la contraseña).
+> 💡 Para verlo: **F12 → Application** → Local Storage / Session Storage.
 
-**Permisos**
-
-| Rutas | Quién |
+### Contenido del token
+| Claim | Significado |
 |---|---|
-| `/api/admin/**` | Solo token `ADMIN` (menos `/api/admin/login` y `/logout`) |
-| `/api/clientes/yo/**` | Solo token `CLIENTE` |
+| `sub` | Usuario del admin o código de la clienta |
+| `iat` / `exp` | Cuándo se emitió y cuándo vence |
+| `scope` | `ADMIN` o `CLIENTE` |
+| `id_cliente` | Solo en tokens de clientas |
+| `pwd` | Huella de la contraseña vigente (si cambia, el token deja de valer) |
+
+### Permisos
+| Rutas | Acceso |
+|---|---|
+| `/api/admin/**` | Solo `ADMIN` (excepto `/api/admin/login` y `/logout`) |
+| `/api/clientes/yo/**` | Solo `CLIENTE` |
 | Resto de `/api/**` | Público |
 
-`401` = sin token, token alterado, vencido o de una cuenta que cambió su contraseña · `403` = token válido pero del tipo equivocado.
+**401** = sin token, token alterado o vencido · **403** = token válido pero sin permiso para esa ruta.
+Las contraseñas se guardan con **BCrypt**, nunca en texto plano.
 
 ---
 
-## Rutas de la API
+## 🌐 Rutas de la API
 
-Base: `http://localhost:8081/api` · 68 rutas en total.
+Base: `http://localhost:8081/api` · **68 rutas**
 
 <details>
-<summary><b>Públicas</b></summary>
+<summary><b>🌍 Públicas</b></summary>
 
 | Método | Ruta | Para qué |
 |---|---|---|
-| POST | `/admin/login` · `/clientes/login` | Iniciar sesión (devuelve el token) |
+| POST | `/admin/login` · `/clientes/login` | Iniciar sesión |
 | POST | `/clientes` | Registro de clienta |
-| POST | `/clientes/primera-clave` | Crear contraseña en cuentas antiguas |
+| POST | `/clientes/primera-clave` | Contraseña para cuentas antiguas |
 | POST | `/admin/logout` · `/clientes/logout` | Cerrar sesión |
-| GET | `/catalogo` · `/filtros` · `/categorias` | Catálogo, filtros y categorías |
+| GET | `/catalogo` · `/filtros` · `/categorias` | Catálogo |
 | GET | `/combo-top` · `/ultimas-unidades` · `/ofertas` · `/banner` | Secciones de la tienda |
-| POST | `/carrito/resumen` · `/compras` | Totales del carrito y compra |
+| POST | `/carrito/resumen` · `/compras` | Carrito y compra |
 | GET | `/checkout/opciones` · `/opciones-postventa` | Pago, entrega y devoluciones |
 | GET | `/pedidos/{codigoSeguimiento}` · `/ventas/{id}/comprobante` | Seguimiento y comprobante |
 | POST | `/sugerencias` | Buzón |
 </details>
 
 <details>
-<summary><b>Clienta (token CLIENTE)</b></summary>
+<summary><b>💛 Clienta (token CLIENTE)</b></summary>
 
 | Método | Ruta | Para qué |
 |---|---|---|
 | GET | `/clientes/yo` | Mis datos, nivel y puntos |
 | PUT / POST | `/clientes/yo/perfil` · `/avatar` · `/password` · `/alertas` | Editar cuenta |
-| GET | `/clientes/yo/pedidos` · `/correos` · `/sugerencias` | Mi historial |
+| GET | `/clientes/yo/pedidos` · `/correos` · `/sugerencias` | Historial |
 | GET / POST | `/clientes/yo/devoluciones` | Devoluciones |
 </details>
 
 <details>
-<summary><b>Administradora (token ADMIN)</b></summary>
+<summary><b>🧰 Administradora (token ADMIN)</b></summary>
 
 | Método | Ruta | Para qué |
 |---|---|---|
 | GET | `/admin/resumen` | Panel |
-| GET POST PUT DELETE | `/admin/inventario` · `/admin/variantes/{id}` · `/admin/variantes/{id}/reponer` | Inventario de tonos |
-| DELETE PUT POST | `/admin/productos/{id}` · `/admin/productos/{id}/visibilidad` · `/admin/imagenes` · `/admin/importar` | Productos, fotos, importar |
+| GET POST PUT DELETE | `/admin/inventario` · `/admin/variantes/{id}` · `/admin/variantes/{id}/reponer` | Inventario |
+| DELETE PUT POST | `/admin/productos/{id}` · `/visibilidad` · `/admin/imagenes` · `/admin/importar` | Productos, fotos, importar |
 | GET POST PUT DELETE | `/admin/categorias` · `/admin/categorias/siguiente-codigo?categoria=Uñas` | Categorías y próximo código |
 | GET POST PUT DELETE | `/admin/marcas` | Marcas |
 | GET PUT | `/admin/pedidos` · `/admin/pedidos/{id}/estado` | Pedidos |
@@ -283,32 +312,41 @@ Base: `http://localhost:8081/api` · 68 rutas en total.
 
 ---
 
-## Base de datos
+## 🗄️ Base de datos
 
-`glowlab_db` tiene 17 tablas:
+![Diagrama de la base de datos](docs/diagrama_base_datos.png)
 
 | Grupo | Tablas |
 |---|---|
-| Catálogo | `marcas`, `categorias`, `productos`, `variantes_producto` |
-| Ventas | `ventas`, `detalle_venta`, `pedidos`, `pedido_historial` |
-| Cuentas | `clientes`, `administradores` |
-| Tienda | `ofertas`, `banner_inicio`, `alertas_stock` |
-| Postventa | `devoluciones`, `devolucion_items`, `sugerencias`, `correos_enviados` |
+| Catálogo | `marcas` · `categorias` · `productos` · `variantes_producto` |
+| Ventas | `ventas` · `detalle_venta` · `pedidos` · `pedido_historial` |
+| Cuentas | `clientes` · `administradores` |
+| Tienda | `ofertas` · `banner_inicio` · `alertas_stock` |
+| Postventa | `devoluciones` · `devolucion_items` · `sugerencias` · `correos_enviados` |
 
 | Objeto | Nombre | Qué hace |
 |---|---|---|
-| Función | `fn_porcentaje_descuento(puntos)` | % de descuento según los puntos (100 → 5 %, 300 → 10 %) |
+| Función | `fn_porcentaje_descuento(puntos)` | 100 puntos → 5 % · 300 puntos → 10 % |
 | Procedimiento | `sp_actualizar_nivel_cliente(id)` | Recalcula el nivel después de cada compra |
-| Trigger | `trg_after_insert_detalle_venta` | Crea la alerta cuando una venta deja el stock bajo el mínimo |
-| Evento | `evt_limpiar_alertas_antiguas` | Cada día borra alertas atendidas de hace más de 30 días |
+| Trigger | `trg_after_insert_detalle_venta` | Crea una alerta cuando el stock queda bajo el mínimo |
+| Evento | `evt_limpiar_alertas_antiguas` | Cada día borra alertas atendidas de más de 30 días |
 
-**Código automático**: `categorias.prefijo` (ej. `UNA`) + `categorias.ultimo_codigo` (contador). Al crear un tono se ejecuta `UPDATE categorias SET ultimo_codigo = ultimo_codigo + 1` y se arma `GL-UNA-01`. La fila queda bloqueada hasta el commit, así que nunca se repite un código.
+### 🔢 Código automático de productos
+Cada categoría tiene `prefijo` (ej. `UNA`) y `ultimo_codigo` (contador). Al crear un tono:
+
+```sql
+UPDATE categorias SET ultimo_codigo = ultimo_codigo + 1 WHERE id_categoria = ?;
+```
+
+y se arma el código `GL-UNA-01`, `GL-UNA-02`… La fila queda bloqueada hasta el final de la transacción, así que **nunca se repite un código**.
+
+> El diagrama todavía no muestra las columnas `prefijo` y `ultimo_codigo` de `categorias`.
 
 ---
 
-## Errores de la API
+## ⚠️ Errores de la API
 
-Todos los errores salen en formato **RFC 9457** (`application/problem+json`):
+Todos los errores siguen el formato **RFC 9457** (`application/problem+json`):
 
 ```json
 {
@@ -323,45 +361,49 @@ Todos los errores salen en formato **RFC 9457** (`application/problem+json`):
 
 | Código | Cuándo |
 |---|---|
-| 400 | Datos con formato inválido (Jakarta Validation) |
-| 401 | Sin token, token inválido/vencido o credenciales incorrectas |
-| 403 | Sin permiso para la ruta |
-| 404 | No existe |
-| 409 | Conflicto (marca repetida, categoría con productos…) |
-| 422 | Regla de negocio (devolución fuera de plazo…) |
-| 500 | Error inesperado; `instance` es el código para buscar en el log |
-
-En el frontend, `app.js` convierte la respuesta en un `ErrorApi` y muestra un aviso (toast).
+| `400` | Datos con formato inválido |
+| `401` | Sin token, token inválido o credenciales incorrectas |
+| `403` | Sin permiso para la ruta |
+| `404` | El recurso no existe |
+| `409` | Conflicto (marca repetida, categoría con productos…) |
+| `422` | Regla de negocio (devolución fuera de plazo…) |
+| `500` | Error inesperado (`instance` es el código para buscar en el log) |
 
 ---
 
-## Pruebas, Swagger y Postman
+## 🧪 Pruebas
 
-- **Pruebas** (37): `cd backend && ./mvnw test`. Necesitan MySQL corriendo para `contextLoads`.
-- **Swagger**: con el backend encendido, `http://localhost:8081/swagger-ui.html`. Usen *Authorize* y peguen el token del login.
-- **Postman**: importen `backend/postman_collection.json` (`baseUrl` = `http://localhost:8081/api`). El login guarda el token solo.
-
----
-
-## Historial de cambios
-
-| Versión | Cambio |
+| Herramienta | Cómo usarla |
 |---|---|
-| v1 | Tienda base: catálogo, carrito, compra, clientas, panel de admin, base de datos con trigger, procedimiento, función y evento. |
-| v2 | JPA/Hibernate con repositorios y entidades; estructura de Spring Initializr (paquete `GlowLab.Backend`). |
-| v3 | Errores RFC 9457 (`ProblemDetail`) y validaciones con Jakarta Validation. |
-| v4 | Spring Boot 4.2.0 + Java 21; seguridad con **JWT HS256** y BCrypt (`SecurityConfig`, `security/`, `AuthController`); Swagger y colección de Postman; Javadoc en los DTO; el frontend envía el token Bearer y muestra avisos. |
-| #25 | Revisión de errores menores: aviso 401 en el panel, 0 advertencias de compilación, metadatos de las propiedades `glowlab.*`. |
-| #26 | **Código automático por categoría** (`GL-UNA-01`…) y **gestión de marcas** desde el admin; arreglo del campo precio que no dejaba guardar precios redondos. |
-
-Toda la documentación está en la carpeta [`docs/`](docs/).
+| **Pruebas automáticas** (37) | `cd backend && ./mvnw test` (necesitan MySQL encendido) |
+| **Swagger** | `http://localhost:8081/swagger-ui.html` → botón *Authorize* → pegar el token |
+| **Postman** | Importar `backend/postman_collection.json`; el login guarda el token solo |
 
 ---
 
-## Equipo
+## 📝 Historial de versiones
 
-- Marilud Uribe
-- Valeria Lizcano Arenas
-- Crisbely Graterol
+| Versión | Cambios |
+|---|---|
+| **v1** | Tienda base: catálogo, carrito, compra, clientas, panel de admin y base de datos con trigger, procedimiento, función y evento |
+| **v2** | Migración a JPA/Hibernate y estructura de Spring Initializr (`GlowLab.Backend`) |
+| **v3** | Errores RFC 9457 (`ProblemDetail`) y Jakarta Validation |
+| **v4** | Spring Boot 4.2.0 + Java 21, seguridad con JWT y BCrypt, Swagger, Postman y Javadoc |
+| **v4.1** | Corrección de errores menores y 0 advertencias de compilación |
+| **v4.2** | Código automático por categoría, gestión de marcas y carpeta `docs/` |
 
-Proyecto académico · 2026
+---
+
+## 👩‍💻 Equipo
+
+| Integrante |
+|---|
+| Marilud Uribe |
+| Valeria Lizcano Arenas |
+| Crisbely Graterol |
+
+<div align="center">
+
+Proyecto académico · 2026 · 🌻 GlowLab
+
+</div>
