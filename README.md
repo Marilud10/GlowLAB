@@ -17,6 +17,22 @@ Navegador (frontend)  ──fetch + Authorization: Bearer──►  Spring Boot 
 
 ---
 
+## 📚 Documentación
+
+| Documento | Qué tiene |
+|---|---|
+| [Documentación del proyecto (PDF)](docs/GlowLab_documentacion_proyecto.pdf) | Documento completo: objetivos, arquitectura, base de datos, seguridad, API, frontend y manual de uso |
+| [Guía de estudio (PDF)](docs/GlowLab_guia_de_estudio.pdf) | Cómo se conecta todo, qué hace cada archivo, dónde están los tokens y preguntas de repaso |
+| [Diagrama de la base de datos](docs/diagrama_base_datos.png) | Diagrama lógico de las 17 tablas y sus relaciones (editable en `database/diagram_3nf.drawio`) |
+| [Arquitectura](docs/arquitectura.png) | Cómo se comunican el frontend, el backend y MySQL |
+| Swagger | `http://localhost:8081/swagger-ui.html` con el backend encendido |
+
+![Diagrama de la base de datos](docs/diagrama_base_datos.png)
+
+> En el diagrama, `categorias` aún no muestra las columnas `prefijo` y `ultimo_codigo` que se agregaron para el código automático (ver [Base de datos](#base-de-datos)).
+
+---
+
 ## Contenido
 
 1. [Funcionalidades](#funcionalidades)
@@ -134,6 +150,7 @@ GlowLAB/
 ├── database/
 │   ├── glowlab_db.sql       script de la base
 │   └── diagram_3nf.drawio   diagrama de la base (3FN)
+├── docs/                    documentación (PDF e imágenes)
 └── frontend/
     ├── index.html · catalogo.html · cliente.html · admin.html
     ├── css/   styles.css (paleta girasol), uno por página, responsive.css, effects.css
@@ -337,7 +354,7 @@ En el frontend, `app.js` convierte la respuesta en un `ErrorApi` y muestra un av
 | #25 | Revisión de errores menores: aviso 401 en el panel, 0 advertencias de compilación, metadatos de las propiedades `glowlab.*`. |
 | #26 | **Código automático por categoría** (`GL-UNA-01`…) y **gestión de marcas** desde el admin; arreglo del campo precio que no dejaba guardar precios redondos. |
 
-Documentación adicional: diagrama lógico de la base (`database/diagram_3nf.drawio`) y la guía de estudio en PDF.
+Toda la documentación está en la carpeta [`docs/`](docs/).
 
 ---
 
